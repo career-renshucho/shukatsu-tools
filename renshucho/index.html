@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://career-renshucho.github.io/shukatsu-tools/renshucho/ogp.png">
-<meta name="claude:search" content="就職活動中の学生が自分で使う練習アプリ。経験メモからガクチカの下書きを作り、面接の質問カード（共通と業界別）を60秒タイマーで練習し、企業を自分の物差しで点数比較し、応募の進み具合を記録する。就活メールの文例と、業界地図、キャリア相談への入口もある。白地に深い緑と朱色のノート風の画面。">
+<meta name="claude:search" content="就職活動中の学生が自分で使う練習アプリ。経験メモからガクチカの下書きを作り、面接の質問カード（共通と業界別）を60秒タイマーで練習し、企業を自分の物差しで点数比較し、応募の進み具合を記録する。就活メールの文例と、業界地図もある。白地に深い緑と朱色のノート風の画面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -140,6 +140,27 @@ nav a .kd{font-size:11px;padding:0 6px}
 .flow p{margin:0}.flow .out{font-size:14px;color:var(--sub)}
 .guide p{margin:4px 0 0}
 .sample{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:-8px 0 20px;padding:10px 14px;border-radius:10px;border:1.5px dashed var(--acc);font-size:15px}
+textarea{overflow:hidden;line-height:1.7}
+.fx{display:flex;justify-content:flex-end;gap:8px;margin-top:4px;min-height:0}
+.fx button{min-height:40px;padding:4px 12px;font-size:14px;background:transparent;color:var(--sub);border-color:var(--line)}
+.fx button[hidden]{display:none}
+.jump{display:none}
+.consult[hidden]{display:none}
+@media(max-width:820px){.jump{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:14px;border-radius:10px;border:1.5px solid var(--main);color:var(--main);font-weight:700;text-decoration:none}}
+@media(max-width:600px){
+ body:not([data-v=start]) header{padding-top:10px}
+ body:not([data-v=start]) header h1{font-size:18px;margin:0 0 2px}
+ body:not([data-v=start]) header p{display:none}
+ main{padding-top:14px}
+ main section:not(#start)>h2{display:none}
+ main section:not(#start)>.lead{font-size:14px;margin-bottom:14px}
+ .guide{padding:12px 14px;margin-bottom:14px;gap:10px}.guide .num{width:32px;height:32px;font-size:17px}
+ .panel{padding:14px}
+ input,textarea,select{padding:12px 12px;font-size:17px}
+ textarea{min-height:112px}
+ button.small{min-height:44px;padding:6px 12px}
+ label{margin-top:18px}
+}
 /* home */
 .sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px;margin:10px 0 8px}
 .sit button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);text-align:left;font-weight:700;padding:12px 14px}
@@ -189,7 +210,7 @@ footer p{max-width:1240px;margin:4px auto}
 
 <section id="keiken" class="s1" hidden>
   <h2>小さな経験から、話せる材料をつくる</h2>
-  <p class="lead">左の欄に書くと、右に下書きができていきます。「大したことはしていない」と感じる経験ほど、具体的に書くと話せます。</p>
+  <p class="lead">欄に書いていくと、下書きができていきます。「大したことはしていない」と感じる経験ほど、具体的に書くと話せます。</p>
   <div class="cols">
     <div class="panel">
       <div class="row" style="justify-content:space-between"><h3 style="margin:0">書いた経験</h3><button class="small ghost" id="exNew">＋ 新しい経験</button></div>
@@ -206,11 +227,12 @@ footer p{max-width:1240px;margin:4px auto}
       <textarea id="exResult"></textarea>
       <label for="exStrength">そこから分かる自分の強みは？<small>一言で。例：相手の反応を見て、やり方を変えられる</small></label>
       <input id="exStrength">
+      <a class="jump" href="#draftTop" data-jump="draftTop">できた下書きを見る ↓</a>
       <div class="row" style="margin-top:12px"><button class="ghost small" id="exDel">この経験を消す</button></div>
     </div>
     <div>
       <div class="panel">
-        <h3>下書き</h3>
+        <h3 id="draftTop">下書き</h3>
         <div class="row" style="margin-bottom:8px">
           <label class="check" style="margin:0"><input type="radio" name="dtype" value="gaku" checked> ガクチカ</label>
           <label class="check" style="margin:0"><input type="radio" name="dtype" value="pr"> 自己PR</label>
@@ -334,7 +356,7 @@ footer p{max-width:1240px;margin:4px auto}
 </section>
 </main>
 
-<section class="consult" id="soudan">
+<section class="consult" id="soudan" hidden>
   <div>
     <div>
       <h2>一人で決めるのがしんどいときは、話しに来てください</h2>
@@ -504,11 +526,39 @@ document.addEventListener('click',e=>{
   exLoad();cmp();apReset();apList();sampleBar('');
   const f=document.querySelector('main section:not([hidden]) input,main section:not([hidden]) textarea');if(f)f.focus();
 });
+/* typing helpers */
+const grow=t=>{if(t.tagName!=='TEXTAREA'||!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+function growAll(){document.querySelectorAll('main textarea').forEach(grow);document.querySelectorAll('main .fx button').forEach(b=>{const t=b.parentNode.previousElementSibling;if(!b.dataset.old)b.hidden=!t.value})}
+document.querySelectorAll('main textarea, main input:not([type]), main input[type=text]').forEach(t=>{
+  if(t.closest('table'))return;
+  if(t.tagName==='INPUT')t.setAttribute('enterkeyhint','next');
+  const d=document.createElement('div');d.className='fx';
+  d.innerHTML='<button type="button" data-clr="1" hidden>この欄を消す</button>';
+  t.after(d);
+});
+document.addEventListener('input',e=>{
+  const t=e.target;if(!t.matches||!t.matches('main textarea, main input'))return;grow(t);
+  const b=t.nextElementSibling&&t.nextElementSibling.querySelector('[data-clr]');
+  if(b){if(e.detail!=='clr'){delete b.dataset.old;b.textContent='この欄を消す'}b.hidden=!t.value&&!b.dataset.old}
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-clr]')){document.querySelectorAll('[data-clr]').forEach(b=>{if(b.dataset.old!==undefined){delete b.dataset.old;b.textContent='この欄を消す'}});requestAnimationFrame(growAll)}
+  const j=e.target.closest('[data-jump]');
+  if(j){e.preventDefault();const el=$(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const b=e.target.closest('[data-clr]');if(!b)return;
+  const t=b.parentNode.previousElementSibling;
+  const fire=()=>t.dispatchEvent(new CustomEvent('input',{bubbles:true,detail:'clr'}));
+  if(b.dataset.old!==undefined){t.value=b.dataset.old;delete b.dataset.old;b.textContent='この欄を消す';fire()}
+  else{b.dataset.old=t.value;t.value='';b.textContent='元に戻す';fire();b.hidden=false}
+  grow(t);
+});
+addEventListener('resize',()=>requestAnimationFrame(growAll));
 function go(v){
   if(!views.includes(v))v='start';
-  views.forEach(x=>{$(x).hidden=x!==v});
+  views.forEach(x=>{$(x).hidden=x!==v});document.body.dataset.v=v;
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='start')home();else{recBar(v);sampleBar(v)}
+  requestAnimationFrame(growAll);
   try{history.replaceState(null,'','#'+v)}catch(e){}
   scrollTo(0,0);
   const t=document.querySelector('#tabs a[aria-current]');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});
