@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="キャリアの練習帳">
 <meta property="og:title" content="就活の練習帳">
-<meta property="og:description" content="就活の準備を6つのステップで進める練習用のページ。ガクチカの下書き、面接練習、会社くらべ、応募の記録、メール文例。無料・登録なし。">
+<meta property="og:description" content="就活の準備を6つのステップで進める練習用のページ。ガクチカの下書き、面接の答えづくり、会社くらべ、応募の記録、メール文例。無料・登録なし。">
 <meta property="og:url" content="https://career-renshucho.github.io/shukatsu-tools/renshucho/">
 <meta property="og:image" content="https://career-renshucho.github.io/shukatsu-tools/renshucho/thumb.png">
 <meta property="og:image:width" content="1200">
@@ -201,7 +201,7 @@ footer p{max-width:1240px;margin:4px auto}
     <a href="#start">はじめに</a>
     <a href="#keiken" class="s1"><span class="num">1</span>経験メモ</a>
     <a href="#chizu" class="s2"><span class="num">2</span>業界地図</a>
-    <a href="#mensetsu" class="s3"><span class="num">3</span>面接練習</a>
+    <a href="#mensetsu" class="s3"><span class="num">3</span>面接の答えづくり</a>
     <a href="#kurabe" class="s4"><span class="num">4</span>会社くらべ</a>
     <a href="#kiroku" class="s5"><span class="num">5</span>応募の記録</a>
     <a href="#bunmen" class="s6"><span class="num">6</span>メール文例</a>
@@ -485,7 +485,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const STEPS=[
  {id:'keiken',t:'経験メモ',k:'書く',do:'アルバイト・ゼミ・サークルなどの経験を、5つの質問に答えて書きます。',out:'ガクチカ・自己PRの下書き（300字前後）'},
  {id:'chizu',t:'業界地図',k:'見る',do:'13の業界を押して、仕事の中身と1年目の仕事の例を読みます。書くものはありません。',out:'気になる業界が見つかる'},
- {id:'mensetsu',t:'面接練習',k:'書く',do:'質問ごとに自分の答えを書き、会社ごとに分けて残します。書いたら60秒で声に出して確かめます（録音はしません）。回答例つき。',out:'会社ごとの回答まとめ'},
+ {id:'mensetsu',t:'面接の答えづくり',k:'書く',do:'質問ごとに自分の答えを書き、会社ごとに分けて残します。書いたら60秒で声に出して確かめます（録音はしません）。回答例つき。',out:'会社ごとの回答まとめ'},
  {id:'kurabe',t:'会社くらべ',k:'書く',do:'大事にしたいことに重みをつけて、会社ごとに点を入れます。',out:'会社ごとの合計点の棒グラフ'},
  {id:'kiroku',t:'応募の記録',k:'書く',do:'応募した会社と、次の予定を書きます。',out:'予定が近い順の一覧'},
  {id:'bunmen',t:'メール文例',k:'書く',do:'自分の名前と会社名を入れて、送りたい場面を選びます。',out:'コピーして使えるメール本文'}
@@ -494,7 +494,7 @@ const KD=k=>`<span class="kd">${k}</span>`;
 const SIT=[
  ['まだ何も始めていない',[1,2],'まずは経験を一つ書いてみましょう。次に業界地図で気になる業界を探します。'],
  ['ESを書かなければいけない',[1],'経験メモで、ガクチカ・自己PRの下書きを作りましょう。'],
- ['面接が近い',[3,1],'面接練習で声に出して答えましょう。話す材料が足りなければ経験メモへ。'],
+ ['面接が近い',[3,1],'面接の答えづくりで声に出して答えましょう。話す材料が足りなければ経験メモへ。'],
  ['選考中・内定の会社で迷っている',[4,5],'会社くらべで、自分の物差しで点をつけてみましょう。'],
  ['会社にメールを送りたい',[6],'メール文例で、場面を選んで本文を作りましょう。']
 ];
@@ -635,7 +635,7 @@ function draft(){
    [/チーム|みんな|皆で/.test(e.did||''),'「自分がしたこと」に「チーム」「みんな」が入っています。その中で、あなたが担当したことは何でしたか。'],
    [!/\d/.test((e.scene||'')+(e.result||'')),'数字（期間・人数・回数・割合）が一つあると、聞き手が場面を思い浮かべやすくなります。'],
    [!e.strength,'強みは一言で。「〇〇できる」の形にすると、面接でも言いやすくなります。'],
-   [true,'下書きができたら「面接練習」で「学生時代に力を入れたこと」を声に出して話してみましょう。']
+   [true,'下書きができたら「面接の答えづくり」で「学生時代に力を入れたこと」の答えにして、声に出して確かめてみましょう。']
   ];
   $('exHint').textContent=hints.find(h=>h[0])[1];
 }
