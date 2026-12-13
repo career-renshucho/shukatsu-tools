@@ -114,6 +114,15 @@ details.gp ul{margin:2px 0 4px;padding-left:1.2em}
 .disc a span{font-size:14px;color:var(--sub)}
 #more{font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer}
 .pt.ni{border-color:var(--c);color:var(--c)}
+.cons{margin:0 0 20px}
+.consg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:12px}
+.consc{border:1.5px solid color-mix(in srgb,var(--c) 35%,var(--bg));background:color-mix(in srgb,var(--c) 6%,var(--bg));border-radius:14px;padding:12px 14px}
+.consc b{display:block;font-size:17px;color:var(--c)}
+.consc p{margin:2px 0 4px;font-size:14px}
+.consc small{display:block;color:var(--sub);font-size:13px;margin-bottom:8px}
+.consn{display:flex;flex-wrap:wrap;gap:6px}
+.consn a{font-size:13px;text-decoration:none;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;overflow-wrap:anywhere}
+.consn a:hover{border-color:var(--c)}
 .caveat{background:var(--panel)}
 .caveat ul{margin:8px 0 0;padding-left:1.2em;max-width:80ch}
 .back{display:inline-block;margin-top:14px;color:var(--ink);font-weight:700}
@@ -153,6 +162,7 @@ details.gp ul{margin:2px 0 4px;padding-left:1.2em}
    <li>公務員の採用数は、試験の種類ごとの数字です。省庁は2026年4月1日付けの採用者数（総合職・一般職（大卒程度）・専門職（大卒程度）の合計）、自治体は主に大学卒業程度の事務系の採用予定数で、技術職や経験者採用は含みません。受験案内で最新の数字を確かめてください。</li>
    <li>NPOなどの非営利団体は、新卒の定期採用をしていないところも多く、採用数は「未確認」としています。</li>
    <li><span class="pt fg">外資</span>の印は、海外に本社がある企業グループの日本法人・日本拠点です。日本法人の売上は公表されていないことが多いため、世界全体の売上を説明の中に書いています（ドル・ユーロなど現地の通貨のまま）。上場していない会社は、世界全体の売上も載せていません。</li>
+   <li>「コンサルの種類（分類図）」は、仕事の中身で分けた目安です。順位や優劣を示すものではありません。</li>
    <li>ここに載っていない会社にも、良い会社はたくさんあります。売上の大きさは、会社を選ぶ物差しの一つにすぎません。</li>
   </ul>
  </div>
@@ -183,6 +193,8 @@ function row(c,s,n){
  const gp=(c.subs&&c.subs.length)?`<details class="gp"><summary>主なグループ会社（${c.subs.length}）</summary><ul>${c.subs.map(x=>`<li><b>${esc(x.name)}</b>　${esc(x.rel||'')}${x.what?'：'+esc(x.what):''}</li>`).join('')}</ul></details>`:'';
  return `<div class="co" data-id="${esc(c.name)}" data-p="${esc(c.pref||'')}" data-f="${[c.hires&&c.hires.n!=null?'h':'',c.gnt?'g':'',c.tag?'f':'',s.pub?'u':'',c.w?'w':''].join('')}" data-n="${esc((c.name+' '+s.sub+' '+n+' '+(c.note||'')+' '+(c.subs||[]).map(x=>x.name).join(' ')+' '+(c.parent?c.parent.name:'')+' '+(c.tag||'')+' '+(c.hq||'')+' '+(c.gnt?'ニッチトップ '+c.gnt:'')+' '+(c.pref||'')).toLowerCase())}"><div class="top"><span class="nm">${esc(c.name)}${c.gnt?'<span class="pt ni">ニッチトップ（経産省選定）</span>':''}${c.tag?`<span class="pt fg">${esc(c.tag)}${c.hq?'・本社 '+esc(c.hq):''}</span>`:''}${c.parent?`<span class="pt">${esc(c.parent.name)}の${esc(c.parent.rel||'グループ')}</span>`:''}</span><span class="rv ${c.rev==null?'na':''}">${c.rev==null&&c.revna?esc(c.revna):fmt(c.rev,s)}</span></div>${c.rev!=null?`<div class="bar"><i style="width:${(c.rev/s._mx*100).toFixed(1)}%"></i></div>`:''}<div class="meta">${r.length>=2?`<span>${spark(c)}<span class="gr ${g<0?'dn':''}">${r.length}年で${g>=0?'+':''}${g}%</span></span>`:''}${h}</div><div class="nt">${esc(c.note||'')}${c.fy?`（${esc(c.fy)}${c.metric?'・'+esc(c.metric):''}）`:''}${c.src?` <a href="${esc(c.src)}" target="_blank" rel="noopener">${esc(c.srcLabel||'売上の出典')}</a>`:''}</div>${c.gnt?`<div class="nt">経産省「2020年版グローバルニッチトップ企業100選」の対象：${esc(c.gnt)}</div>`:''}${c.w?`<div class="wk"><span>平均年収 <b>${c.w.pay.toLocaleString('ja-JP')}万円</b></span><span>平均年齢 <b>${c.w.age}歳</b></span><span>平均勤続 <b>${c.w.ten}年</b></span><span class="nt">（単体${c.w.emp?c.w.emp.toLocaleString('ja-JP')+'名':''}・有価証券報告書${c.pref?'・本社 '+esc(c.pref):''} <a href="${esc(c.w.src)}" target="_blank" rel="noopener">出典</a>）</span></div>`:(c.pref?`<div class="nt">本社：${esc(c.pref)}</div>`:'')}<div class="lk">${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">公式サイト ↗</a>`:`<a href="https://www.google.com/search?q=${encodeURIComponent(c.name+' 公式サイト')}" target="_blank" rel="noopener">公式サイトを検索 ↗</a>`}</div>${gp}</div>`;
 }
+const CONS=[{"t": "戦略", "d": "経営トップの課題（どの事業に力を入れるか、どこに進出するか など）を一緒に考える", "w": "全社戦略、新規事業、M&Aの検討", "n": ["アーサー・ディ・リトル", "オリバー・ワイマン", "カーニー", "ドリームインキュベータ", "ベイン・アンド・カンパニー", "ボストン コンサルティング グループ", "マッキンゼー・アンド・カンパニー", "ローランド・ベルガー", "経営共創基盤（IGPI）"]}, {"t": "総合・Big4", "d": "戦略づくりから、業務の見直し、システムの導入・定着までを幅広く手がける", "w": "業務改革、基幹システムの刷新、会計・リスクの助言", "n": ["EY Japan", "KPMGジャパン", "PwC Japanグループ", "アクセンチュア", "アビームコンサルティング", "シグマクシス・ホールディングス", "デロイト トーマツ グループ", "ベイカレント", "ライズ・コンサルティング・グループ"]}, {"t": "IT・デジタル", "d": "ITやデータを使って、会社の仕組みを作り直す", "w": "システムの企画・導入、DXの支援、ITの調査・助言", "n": ["INTLOOP", "エル・ティー・エス", "ガートナー", "キャップジェミニ", "フューチャー", "野村総合研究所"]}, {"t": "組織・人事", "d": "人と組織の課題（制度、報酬、育成、採用 など）を扱う", "w": "人事制度・報酬の設計、リーダーの育成、経営人材の採用支援", "n": ["ウイリス・タワーズワトソン（WTW）", "エーオン", "コーン・フェリー", "マーサー", "リンクアンドモチベーション", "識学"]}, {"t": "シンクタンク", "d": "調査・研究をもとに、官公庁や企業に提言・助言する", "w": "政策の調査、経済の分析、官公庁・自治体向けの支援", "n": ["みずほリサーチ&テクノロジーズ", "インテージHD", "三菱UFJリサーチ&コンサルティング", "三菱総合研究所", "大和総研", "日本総合研究所", "野村総合研究所"]}, {"t": "M&A・事業再生", "d": "会社の売り買い、事業の引き継ぎ、立て直しを支える", "w": "M&Aの仲介・助言、事業承継、経営の立て直し", "n": ["M&Aキャピタルパートナーズ", "ストライク", "フロンティア・マネジメント", "山田コンサルティンググループ", "日本M&Aセンターホールディングス"]}, {"t": "中堅・中小企業向け／専門特化", "d": "中堅・中小企業の経営支援や、特定のテーマに絞った支援", "w": "業種別の経営支援、コスト削減、プロジェクト管理の支援", "n": ["タナベコンサルティンググループ", "プロレド・パートナーズ", "マネジメントソリューションズ", "船井総研ホールディングス"]}];
+function cons(){return `<div class="cons"><h3>コンサルの種類（分類図）</h3><p class="tmnote" style="margin:4px 0 12px">何をする会社かで分けた目安です。複数の領域を手がける会社が多く、分け方は一つではありません。会社名は五十音順で、順位や優劣ではありません。名前を押すと、その会社の欄に移ります。</p><div class="consg">${CONS.map(c=>`<div class="consc"><b>${esc(c.t)}</b><p>${esc(c.d)}</p><small>仕事の例：${esc(c.w)}</small><div class="consn">${c.n.slice().sort((a,b)=>a.localeCompare(b,'ja')).map(n=>`<a href="#" data-go="${esc(n)}">${esc(n)}</a>`).join('')}</div></div>`).join('')}</div></div>`}
 const SHORT=['ホールディングス','HD','グループ本社','フィナンシャル・グループ','フィナンシャルグループ'];
 function short(t){SHORT.forEach(x=>{t=t.split(x).join('')});return t.trim()}
 function tm(n){
@@ -197,7 +209,7 @@ function links(n){
 DATA.forEach(s=>s._mx=Math.max(...s.companies.map(c=>c.rev||0))||1);
 const order=GR.flatMap(g=>g[3]).filter(n=>by[n]);
 document.getElementById('main').innerHTML=order.map(n=>{const g=gOf(n);const cnt=by[n].reduce((a,s)=>a+s.companies.length,0);
- return `<section class="ind ${g[0]}" id="${slug(n)}"><div class="wrap"><div class="hd"><h2>${esc(n)}</h2><span class="tag">${g[1]}・${by[n].length}分野・${cnt}${by[n].some(s=>s.pub)?'団体':'社'}</span></div>${tm(n)}${links(n)}<div class="subs">${by[n].map(s=>{
+ return `<section class="ind ${g[0]}" id="${slug(n)}"><div class="wrap"><div class="hd"><h2>${esc(n)}</h2><span class="tag">${g[1]}・${by[n].length}分野・${cnt}${by[n].some(s=>s.pub)?'団体':'社'}</span></div>${n==='人材・コンサルティング'?cons():''}${tm(n)}${links(n)}<div class="subs">${by[n].map(s=>{
   const cs=[...s.companies].sort((a,b)=>(b.rev??-1)-(a.rev??-1));const mx=Math.max(...cs.map(c=>c.rev||0))||1;
   return `<div class="sub"><h3>${esc(s.sub)}</h3>${cs.map(c=>row(c,s,n)).join('')}</div>`}).join('')}</div><a class="back" href="#top">↑ 地図にもどる</a></div></section>`}).join('');
 document.querySelectorAll('.back').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo(0,0)}));
@@ -217,6 +229,7 @@ document.getElementById('ov').addEventListener('click',e=>{const a=e.target.clos
  const draw=()=>{let p=pool.filter(x=>!last.includes(x.c.name));const pick=[];while(pick.length<3&&p.length){pick.push(p.splice(Math.floor(Math.random()*p.length),1)[0])}last=pick.map(x=>x.c.name);
   document.getElementById('disc').innerHTML=pick.map(x=>`<a class="${x.g[0]}" href="#" data-go="${esc(x.c.name)}"><b>${esc(x.c.name)}</b><small>${esc(x.c.pref?x.c.pref+'・':'')}経産省選定</small><span>選定の対象：${esc(x.c.gnt)}</span></a>`).join('')};
  draw();document.getElementById('more').addEventListener('click',draw);
+ document.getElementById('main').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const t=[...document.querySelectorAll('.co')].find(d=>d.dataset.id===a.dataset.go);if(t){document.querySelectorAll('.co.hit').forEach(d=>d.classList.remove('hit'));t.classList.add('hit');t.scrollIntoView({block:'center'})}});
  document.getElementById('disc').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const t=[...document.querySelectorAll('.co')].find(d=>d.dataset.id===a.dataset.go);if(t){document.querySelectorAll('.co.hit').forEach(d=>d.classList.remove('hit'));t.classList.add('hit');t.scrollIntoView({block:'center'})}});}
 function fit(){document.querySelectorAll('.tmb div').forEach(d=>{d.textContent=d.dataset.l||'';if(d.clientWidth<32||d.scrollWidth>d.clientWidth+1||d.scrollHeight>d.clientHeight+1)d.textContent=''})}
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
@@ -226,7 +239,7 @@ fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)doc
  const apply=()=>{const ks=[...fl.querySelectorAll('button[aria-pressed=true]')].map(b=>b.dataset.k),p=pf.value;let n=0;
   cos.forEach(c=>{const ok=ks.every(k=>c.dataset.f.includes(k))&&(!p||c.dataset.p===p);c.classList.toggle('hide',!ok);if(ok)n++});
   document.querySelectorAll('.sub').forEach(s=>s.classList.toggle('hide',!s.querySelector('.co:not(.hide)')));
-  document.querySelectorAll('.ind').forEach(s=>{const e=!s.querySelector('.co:not(.hide)');s.classList.toggle('hide',e);const on=ks.length||p;s.querySelectorAll('.tm,.tmnote,.links,.links-h').forEach(x=>x.classList.toggle('hide',!!on))});
+  document.querySelectorAll('.ind').forEach(s=>{const e=!s.querySelector('.co:not(.hide)');s.classList.toggle('hide',e);const on=ks.length||p;s.querySelectorAll('.tm,.tmnote,.links,.links-h,.cons').forEach(x=>x.classList.toggle('hide',!!on))});
   document.getElementById('hits').textContent=(ks.length||p)?`${n}件に絞り込み中`:'';if(typeof fit==='function')fit()};
  fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='clr'){fl.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));pf.value=''}else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');apply();const m=document.getElementById('main');if(m.getBoundingClientRect().top<0||b.id!=='clr')m.scrollIntoView()});
  pf.addEventListener('change',()=>{apply();document.getElementById('main').scrollIntoView()});}
