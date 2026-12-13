@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>就活の練習帳</title>
-<meta name="description" content="就活の準備を6つのステップで進める練習用のページ。経験メモからガクチカの下書きをつくり、面接の質問に声に出して答え、会社を自分の物差しで比べます。無料・登録なし。">
+<meta name="description" content="就活の準備を6つのステップで進める練習用のページ。経験メモからガクチカの下書きをつくり、面接の答えを会社ごとにまとめ、会社を自分の物差しで比べます。無料・登録なし。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="キャリアの練習帳">
 <meta property="og:title" content="就活の練習帳">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://career-renshucho.github.io/shukatsu-tools/renshucho/thumb.png">
-<meta name="claude:search" content="就職活動中の学生が自分で使う練習アプリ。経験メモからガクチカの下書きを作り、面接の質問カード（共通と業界別）を60秒タイマーで練習し、企業を自分の物差しで点数比較し、応募の進み具合を記録する。就活メールの文例と、業界地図もある。白地に深い緑と朱色のノート風の画面。">
+<meta name="claude:search" content="就職活動中の学生が自分で使う練習アプリ。経験メモからガクチカの下書きを作り、面接の質問（共通と業界別）に自分の答えを会社ごとに書いて回答例と見比べ、60秒タイマーで声に出して確かめ、企業を自分の物差しで点数比較し、応募の進み具合を記録する。就活メールの文例と、業界地図もある。白地に深い緑と朱色のノート風の画面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -69,6 +69,15 @@ button.small{min-height:36px;padding:4px 10px;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--main);color:var(--onmain)}
 .check{display:flex;gap:10px;align-items:center;margin:6px 0;font-weight:400}
 .check input{width:24px;min-height:24px;height:24px;flex:none}
+.card{min-height:0}
+.exa{border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.exa summary{cursor:pointer;font-weight:700;color:var(--main);min-height:32px}
+.exa p{margin:8px 0 0}
+.say{margin-top:16px;padding-top:14px;border-top:1.5px solid var(--line)}
+.say .timer{font-size:clamp(34px,6vw,46px)}
+.sum{border-top:1.5px solid var(--line);padding:12px 0}
+.sum b{display:block}.sum p{margin:4px 0 0;white-space:pre-wrap}
+.sum .tag{font-size:12px;font-weight:700;color:var(--sub);border:1.5px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap}
 /* compare */
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
@@ -187,7 +196,7 @@ footer p{max-width:1240px;margin:4px auto}
 <body>
 <header>
   <h1>就活の練習帳</h1>
-  <p>就活の準備を6つのページに分けました。自分で書いてつくるページが4つ、見て知るページが1つ、声に出して練習するページが1つです。</p>
+  <p>就活の準備を6つのページに分けました。自分で書いてつくるページが5つ、見て知るページが1つです。</p>
   <nav id="tabs">
     <a href="#start">はじめに</a>
     <a href="#keiken" class="s1"><span class="num">1</span>経験メモ</a>
@@ -250,40 +259,52 @@ footer p{max-width:1240px;margin:4px auto}
 </section>
 
 <section id="mensetsu" class="s3" hidden>
-  <h2>1問60秒で、声に出して答える</h2>
-  <p class="lead">「話しはじめる」を押して、カードの質問に声に出して答えます。60秒を過ぎると時計が赤くなります。答えた後に、右の3つを確かめて、要点だけメモします。質問は共通16問と、8業界×5問です。</p>
-  <div class="row" style="margin:0 0 10px;align-items:flex-end;gap:12px">
-    <label for="ind" style="margin:0;flex:0 1 18em">志望する業界<small>選んだ業界の質問が「業界別」と「すべて」に入ります</small></label>
-    <select id="ind" style="flex:0 1 16em"></select>
+  <h2>質問ごとに答えを書いて、声に出して確かめる</h2>
+  <p class="lead">質問を選んで、自分の答えを書きます。会社ごとに書き分けておくと、面接の前に会社別のまとめを見返せます。時計は時間を計るだけで、録音はしません。</p>
+  <div class="panel" style="margin:0 0 14px">
+    <div class="g2">
+      <div><label for="qCo" style="margin-top:0">どの会社の答えを書きますか<small>「共通」は、どの会社でも使う答えです</small></label><select id="qCo"></select></div>
+      <div><label for="qCoNew" style="margin-top:0">会社を足す<small>会社くらべ・応募の記録に書いた会社は自動で入ります</small></label>
+        <div class="row" style="flex-wrap:nowrap"><input id="qCoNew" data-noclr placeholder="例：株式会社〇〇"><button type="button" class="small" id="qCoAdd" style="flex:none">足す</button></div></div>
+      <div><label for="ind" style="margin-top:0">志望する業界<small>業界別の質問が入れ替わります</small></label><select id="ind"></select></div>
+    </div>
   </div>
   <div class="chips" id="cats"></div>
   <div class="cols">
-    <div class="card" id="card">
-      <div>
-        <div class="cat" id="qCat"></div>
-        <div class="q" id="qText"></div>
-      </div>
-      <div class="why" id="qWhy"></div>
-      <div>
-        <div class="row" style="justify-content:space-between;align-items:flex-end">
-          <div class="timer" id="timer">0:00</div>
-          <div class="row">
-            <button id="tStart">話しはじめる</button>
-            <button class="ghost" id="qNext">次の質問</button>
-          </div>
+    <div>
+      <div class="card" id="card">
+        <div>
+          <div class="cat" id="qCat"></div>
+          <div class="q" id="qText"></div>
         </div>
-        <div class="bar" style="margin-top:12px"><i id="tBar"></i></div>
+        <div class="why" id="qWhy"></div>
+        <details class="exa" id="qExBox"><summary>回答例を見る（架空の学生の例）</summary><p id="qEx"></p><p class="note">型をつかむための例です。そのまま使うと自分の話になりません。場面と数字を、自分のものに置き換えてください。</p></details>
+        <div class="row" style="justify-content:space-between"><button type="button" class="ghost" id="qPrev">← 前の質問</button><button type="button" class="ghost" id="qNext">次の質問 →</button></div>
       </div>
     </div>
     <div class="panel">
-      <h3>答えた後の確認</h3>
-      <label class="check"><input type="checkbox" id="c1"> 最初の一文で結論を言えた</label>
-      <label class="check"><input type="checkbox" id="c2"> 具体的な場面を一つ入れた</label>
-      <label class="check"><input type="checkbox" id="c3"> 60秒以内に終われた</label>
-      <label for="qMemo">話した要点のメモ<small>次に話すときの手がかり。全文は書かない</small></label>
-      <textarea id="qMemo"></textarea>
+      <h3 id="qAnsTitle">自分の答え</h3>
+      <label for="qAns" style="margin-top:0"><span id="qAnsFor"></span><small>話す順に、短い文で。全部を覚えるためではなく、要点を整理するために書きます</small></label>
+      <textarea id="qAns"></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:4px"><span class="count" id="qCount"></span><button type="button" class="small ghost" id="qCopyCommon" hidden>共通の答えを写して直す</button></div>
+      <div class="say">
+        <b>書いたら、声に出して確かめる</b><span class="note">　録音はしません。時間を計るだけです</span>
+        <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:6px">
+          <div class="timer" id="timer">0:00</div>
+          <button type="button" id="tStart">話しはじめる</button>
+        </div>
+        <div class="bar" style="margin-top:10px"><i id="tBar"></i></div>
+        <label class="check"><input type="checkbox" id="c1"> 最初の一文で結論を言えた</label>
+        <label class="check"><input type="checkbox" id="c2"> 具体的な場面を一つ入れた</label>
+        <label class="check"><input type="checkbox" id="c3"> 60秒以内に終われた</label>
+      </div>
       <p class="note" id="qDone"></p>
     </div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <div class="row" style="justify-content:space-between"><h3 id="sumTitle" style="margin:0">回答のまとめ</h3><button type="button" class="small" id="sumCopy">まとめをコピー</button></div>
+    <p class="note" id="sumNote" style="margin:6px 0 10px"></p>
+    <div id="sumList"></div>
   </div>
 </section>
 
@@ -464,7 +485,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const STEPS=[
  {id:'keiken',t:'経験メモ',k:'書く',do:'アルバイト・ゼミ・サークルなどの経験を、5つの質問に答えて書きます。',out:'ガクチカ・自己PRの下書き（300字前後）'},
  {id:'chizu',t:'業界地図',k:'見る',do:'13の業界を押して、仕事の中身と1年目の仕事の例を読みます。書くものはありません。',out:'気になる業界が見つかる'},
- {id:'mensetsu',t:'面接練習',k:'話す',do:'質問カードに、60秒で声に出して答えます。書くのは、話した要点のメモだけです。',out:'質問ごとの要点メモ'},
+ {id:'mensetsu',t:'面接練習',k:'書く',do:'質問ごとに自分の答えを書き、会社ごとに分けて残します。書いたら60秒で声に出して確かめます（録音はしません）。回答例つき。',out:'会社ごとの回答まとめ'},
  {id:'kurabe',t:'会社くらべ',k:'書く',do:'大事にしたいことに重みをつけて、会社ごとに点を入れます。',out:'会社ごとの合計点の棒グラフ'},
  {id:'kiroku',t:'応募の記録',k:'書く',do:'応募した会社と、次の予定を書きます。',out:'予定が近い順の一覧'},
  {id:'bunmen',t:'メール文例',k:'書く',do:'自分の名前と会社名を入れて、送りたい場面を選びます。',out:'コピーして使えるメール本文'}
@@ -484,7 +505,7 @@ function stat(i){
   const ex=S.sample?'（架空の例）':'';
   if(i===0){const n=S.ex.filter(e=>e.strength&&e.change).length;return n?`書けた経験：${n}件${ex}`:'まだ書いていません'}
   if(i===1)return '';
-  if(i===2){const n=Object.keys(S.qm).filter(k=>S.qm[k].c1&&S.qm[k].c2&&S.qm[k].c3).length;return `3つとも確認できた質問：${n}問`}
+  if(i===2){const n=new Set(Object.values(S.qa||{}).flatMap(o=>Object.keys(o))).size;return n?`答えを書いた質問：${n}問`:'まだ答えを書いていません'}
   if(i===3)return S.cos.length?`くらべている会社：${S.cos.length}社${ex}`:'まだ会社を入れていません';
   if(i===4){const n=S.ap.filter(a=>a.st!==7).length;return n?`進んでいる応募：${n}社${ex}`:'まだ応募を書いていません'}
   if(i===5)return S.prof&&S.prof.name?'名前を登録済み':'名前はまだ入れていません';
@@ -498,7 +519,7 @@ function home(){
   $('rec').innerHTML=sitI<0?'':`おすすめ：${hl.map(n=>`<a href="#${STEPS[n-1].id}">ステップ${n} ${STEPS[n-1].t}</a>`).join(' → ')}　<span style="font-weight:400">${esc(SIT[sitI][2])}</span>`;
   const grp=(k)=>STEPS.map((x,i)=>[x,i]).filter(([x])=>k.includes(x.k)).map(([x,i])=>card(x,i,hl)).join('');
   $('flow').innerHTML=`<h3 class="gh"><span class="kd">書く</span>自分で書いて、つくるページ<small>書いたものが手元に残ります</small></h3><ol class="flow">${grp(['書く'])}</ol>`
-   +`<h3 class="gh"><span class="kd">見る</span><span class="kd">話す</span>見て知るページ・声に出して練習するページ</h3><ol class="flow">${grp(['見る','話す'])}</ol>`;
+   +`<h3 class="gh"><span class="kd">見る</span>見て知るページ<small>書くものはありません</small></h3><ol class="flow">${grp(['見る'])}</ol>`;
 }
 $('sit').addEventListener('click',e=>{const b=e.target.closest('[data-sit]');if(!b)return;sitI=+b.dataset.sit;go(STEPS[SIT[sitI][1][0]-1].id)});
 $('flow').addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('li[data-go]');if(li)go(li.dataset.go)});
@@ -523,14 +544,14 @@ function sampleBar(v){
 document.addEventListener('click',e=>{
   if(!e.target.closest('[data-clear]'))return;
   S.ex=[{id:1,title:'',scene:'',did:'',change:'',result:'',strength:''}];S.cur=1;S.cos=[];S.ap=[];S.sample=false;save();
-  exLoad();cmp();apReset();apList();sampleBar('');
+  exLoad();cmp();apReset();apList();sampleBar('');coSel();showQ();sumT();
   const f=document.querySelector('main section:not([hidden]) input,main section:not([hidden]) textarea');if(f)f.focus();
 });
 /* typing helpers */
 const grow=t=>{if(t.tagName!=='TEXTAREA'||!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 function growAll(){document.querySelectorAll('main textarea').forEach(grow);document.querySelectorAll('main .fx button').forEach(b=>{const t=b.parentNode.previousElementSibling;if(!b.dataset.old)b.hidden=!t.value})}
 document.querySelectorAll('main textarea, main input:not([type]), main input[type=text]').forEach(t=>{
-  if(t.closest('table'))return;
+  if(t.closest('table')||t.dataset.noclr!==undefined)return;
   if(t.tagName==='INPUT')t.setAttribute('enterkeyhint','next');
   const d=document.createElement('div');d.className='fx';
   d.innerHTML='<button type="button" data-clr="1" hidden>この欄を消す</button>';
@@ -558,6 +579,7 @@ function go(v){
   views.forEach(x=>{$(x).hidden=x!==v});document.body.dataset.v=v;
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='start')home();else{recBar(v);sampleBar(v)}
+  if(v==='mensetsu'){coSel();showQ();sumT()}
   requestAnimationFrame(growAll);
   try{history.replaceState(null,'','#'+v)}catch(e){}
   scrollTo(0,0);
@@ -632,23 +654,49 @@ $('copyDraft').addEventListener('click',async()=>{try{await navigator.clipboard.
 exLoad();
 
 /* interview */
+const EXA=["〇〇大学経済学部3年の山田さくらです。大学では、週3日の書店のアルバイトで新刊のPOPづくりを続けてきました。お客さんが立ち止まる棚を観察して、言葉と置き場所を変える工夫をしています。本日はよろしくお願いいたします。", "相手の反応を見て、やり方を変えられることです。書店のアルバイトでPOPを任されたとき、立ち止まる人が少ない棚に気づき、言葉と置き場所を変えました。その棚は、店長から「最近よく売れる」と言われるようになりました。", "頼まれたことを抱え込みやすいところです。ゼミの発表準備で一人で進めて、締切の直前に慌てたことがありました。それからは、引き受けた時点で「いつまでに・どこまで」を相手と確かめ、途中で一度見せるようにしています。", "「よく気がつく人」と言われます。アルバイト先では、品出しの途中でも、探し物をしていそうなお客さんに先に声をかけるようにしていて、店長からそう言われました。自分では、周りを見るのが習慣になっているのだと思います。", "書店のアルバイトでの新刊のPOPづくりです。大学1年から週3日働き、POPを任されています。最初は頼まれた字を書くだけでしたが、立ち止まる人が少ない棚を見つけて、言葉と置き場所を自分で変えるようにしました。担当した棚は、店長から「最近よく売れる」と言われました。", "工夫しても、すぐには反応が変わらなかったことです。2週間ほど手ごたえがなく、やり方が合っているのか不安でした。そこで、一度に全部を変えるのをやめ、言葉だけを変える週、場所だけを変える週と分けて、どちらが効くかを確かめました。", "何が効いたのかを自分で説明できるようにしたかったからです。POPを一気に作り替える方法も考えましたが、それだと変化の理由が分かりません。一つずつ変えるほうが時間はかかりますが、次の棚にも使えると考えました。", "早い段階で、店長や先輩にお客さんの様子を聞きます。当時は自分で観察することにこだわり、2週間ほど一人で試していました。長く働いている人に先に聞いていれば、もっと早く当たりをつけられたと思います。", "人が何かを選ぶ場面を支える仕事がしたいからです。書店で、言葉ひとつでお客さんの足が止まる経験をしました。伝え方で行動が変わる面白さを、もっと多くの人に届く形で仕事にしたいと考え、この業界を志望しています。", "説明会で、1年目から先輩と一緒にお客さま先へ出ると伺ったからです。私は、現場で相手の反応を見ながら工夫することにやりがいを感じます。同じ業界の中でも、若手のうちからお客さまと向き合える点に、いちばん魅力を感じました。（会社ごとに、自分が聞いた具体的な話に置き換える）", "1年目は、担当するお客さまのことを誰よりも知ることを目標にします。訪問や電話の記録を残し、先輩に見てもらいながら提案の型を身につけたいです。5年後には、後輩に教えられる立場で、自分の担当を任されるようになりたいと考えています。", "同じ業界の会社を2社と、人材業界を1社受けています。どの会社も、若手のうちからお客さまと直接話せることを基準に選んでいます。その中でも御社は、説明会で伺った1年目の働き方が、自分のしたいことにいちばん近いと感じています。", "地方の書店が減っているというニュースです。アルバイト先でも、お客さんから「近所の店がなくなった」と聞くことがあります。売る場所が減るなかで、本と人が出会う場面をどう作るかに関心を持ちました。", "高校の部活動で、最後の大会の前にレギュラーを外れたことです。しばらくは練習に身が入りませんでした。顧問に理由を聞きに行き、足りない点を一つに絞って練習し直しました。試合には出られませんでしたが、理由を聞いて動く習慣はそのとき身につきました。", "まず、それぞれが何を心配しているのかを聞きます。ゼミの班発表でテーマが二つに割れたとき、理由を書き出してもらうと、どちらも「時間内に終わるか」を気にしていました。そこで、準備にかかる時間を見積もって比べ、短いほうに決めました。", "1年目の方が、最初につまずきやすいのはどんな場面でしょうか。入社までに準備できることがあれば、今のうちから取り組みたいと考えています。", "働けると考えています。大学では文系ですが、半年前から週に2回、プログラミングの基礎を独学で続け、ITパスポートの勉強もしています。分からないことを人に聞きながら身につける力は、アルバイトでも育ててきました。", "図書館の予約アプリです。読みたい本が貸出中でも、順番と受け取り時期が分かるのが便利です。ただ、受け取り期限の通知が前日にしか来ないので、数日前にも知らせがあると、取りに行けない人が減ると思います。", "まず、要望のうち何がいちばん大事かをお客さまに確かめます。そのうえで、納期に間に合う範囲と、間に合わない部分を整理して、早めに上司に相談します。一人で引き受けて後から間に合わないと伝えるのが、いちばん迷惑をかけると考えるからです。", "週に2回、1時間ずつ時間を決めて学んでいます。半年前から入門書と動画で基礎を学び、小さなプログラムを作って確かめています。分からないところは、学内の勉強会で質問するようにしています。", "今はSEに関心があります。アルバイトで、お客さんの困りごとを聞いてから手を動かす進め方が自分に合っていると感じたからです。ただ、説明会で営業の方の話を伺い、お客さまにいちばん近い立場にも関心を持っています。", "暮らしの身近なお金の相談に、長く関われるからです。銀行は預金や融資、証券は資産を増やす手伝い、保険は万一への備えと理解しています。その中で、日々の生活に近いところで相談に乗れる点に魅力を感じました。（業態に合わせて言い換える）", "正確さと、信頼を積み重ねることだと考えます。アルバイトのレジ締めでは、金額が合うまで必ず二度数え、合わないときはその日のうちに店長に報告してきました。小さな確認を続けることが、任せてもらえることにつながると感じています。", "目標があることで、工夫の方向がはっきりすると考えています。一方で、お客さまのためにならない売り方はしたくありません。目標に届かないときは、やり方を先輩に相談し、何を変えるかを決めて取り組みたいです。", "住宅ローンの金利が上がっているというニュースです。金利が上がると毎月の返済が増える家庭があります。お客さまが、自分の家計にどう影響するのかを知りたい場面が増えると思い、関心を持ちました。", "転勤があることは理解しています。新しい土地で働くことは、知らないお客さまと出会える機会だと考えています。家族の事情で確かめたい点があるので、転勤の頻度や時期の目安を伺えればありがたいです。", "はい。御社の部品が、自宅で使っている家電に入っていると知りました。ふだん目にしないところで製品を支えている点に興味を持ち、ほかにどんな製品に使われているかを調べました。（会社ごとに、調べた製品名に置き換える）", "作ったものが、長く人の手元で使われるところです。その中でも、品質を守る仕事に関心があります。アルバイトで、同じ手順を毎回確かめる大切さを感じたので、決めた基準を守り続ける役割で力を出したいと考えています。", "専門の違う相手の話を、最後まで聞いてから確かめることだと思います。ゼミで理系の学生と一緒に調査をしたとき、分からない言葉をそのままにせず、自分の言葉で言い換えて確認しました。それで食い違いが減りました。", "関心があります。海外のお客さまがどんな使い方をしているのかを、現地で見てみたいからです。英語は得意とは言えませんが、週に3回、オンラインで会話の練習を続けています。", "まず、誰がどんな場面で困っているかを考えます。たとえば一人暮らしを始める学生に向けて、引っ越しの時期に、使う場面が分かる短い動画を見てもらう方法を考えました。使ってみた人の声を集めて、次の伝え方に生かします。", "ものや情報を必要な人につなぎ、新しい取引の形をつくる仕事だと理解しています。説明会で、売り手と買い手の間に入るだけでなく、事業そのものに出資して育てる仕事もあると伺い、関心が深まりました。", "食品に関心があります。飲食店のアルバイトで、仕入れ先が変わると料理の値段や味に影響が出るのを見ました。食べものが店に届くまでの流れに関わる仕事をしてみたいと考えています。", "あります。サークルの合宿で、費用を抑えたい人と、設備のよい宿にしたい人で意見が分かれました。双方の理由を聞くと、譲れない点は「予算の上限」と「練習場所の広さ」でした。その二つを満たす宿を探して、納得してもらいました。", "まず、相手が何に困っているのかを聞き直します。そのうえで、条件を一つ変えた案を用意して提案します。それでも進まないときは、早めに上司に相談し、自分に見えていない点がないかを確かめます。", "体調を保つことも仕事のうちだと考えています。私は、睡眠の時間を先に決めて予定を組むようにしています。忙しい時期でも、週に2回は体を動かす時間を取ることを続けています。", "あります。カフェのアルバイトで、毎朝同じ注文をされるお客さまに、「いつものでよろしいですか」と声をかけるようにしました。ある日、「覚えてくれて嬉しい」と言っていただきました。顔と注文を覚えるよう、意識して続けています。", "入口近くの陳列を、時間帯に合わせて変えることだと思います。アルバイト先では、朝はすぐ買える商品、夕方は持ち帰り用の商品を前に出すと、手に取る人が増えました。お客さまの動きを見て置き場所を変える効果は大きいと感じています。", "お客さまが多い時間に働く仕事だと理解しています。アルバイトでも土日の勤務を続けてきました。休みの取り方や、シフトが決まる時期について伺えれば、生活の段取りを考えやすいです。", "最初に全部を説明するのをやめ、一日に一つだけ教えるようにしました。新しく入った後輩が、覚えることの多さで手が止まっていたからです。できたことをその場で伝えるようにすると、1か月ほどで一人でレジを任せられるようになりました。", "はい、先週〇〇店に伺いました。入口から売り場全体が見渡せて、目的の商品を探しやすいと感じました。一方で、レジの列がどこに続くのか分かりにくかったので、床に目印があると並びやすいと思いました。（実際に行って気づいたことに置き換える）", "駅で見た、文字が一行だけのポスターです。写真も説明もなく、問いかけだけが書かれていました。通り過ぎる数秒で意味が伝わり、あとで調べたくなりました。情報を減らすことで届く、という点が印象に残っています。", "はじめて一人暮らしをする学生に向けた、最初の一か月の過ごし方の企画です。春は不安の大きい時期ですが、まとまった情報が少ないと感じています。先輩の実例を集めて、読みやすい形で届けたいです。", "まず、締切と所要時間を書き出して、先に終わらせるものを決めます。間に合いそうにないものは、早い段階で相手に伝えて、時期を相談します。ゼミとアルバイトの締切が重なったときも、この順で進めました。", "一つの情報だけで判断しないようにしています。気になったニュースは、別の媒体でも確かめ、できるだけ元の発表資料を読みます。レポートを書くときも、出典をたどって、もとの数字を確認しています。", "どちらかがなくなるのではなく、使われる場面が分かれていくと考えています。すぐ知りたいことはデジタルで、じっくり読みたいものは紙で、という使い分けを自分もしています。読む人の場面に合わせて届け方を選ぶことが大切だと思います。", "利益が出にくい分野にも、長く関われるからです。民間企業の仕事にも魅力を感じますが、地域の見守り活動を手伝った経験から、採算だけでは続けにくい仕事を支える立場で働きたいと考えるようになりました。", "若い世代が、進学や就職で市外に出たまま戻らないことだと考えます。総合計画を読み、20代の転出が多いことを知りました。在学中から地元の仕事を知る機会を増やすことが、一つの手がかりになると思います。（自治体の資料で確かめた内容に置き換える）", "まず、その部署の仕事を覚えることに集中します。異動を重ねて経験を広げる働き方だと理解しています。希望と違う仕事でも、住民の方と接する基本は同じだと思うので、そこで学べることを探します。", "まず、最後までお話を伺います。そのうえで、事実を確かめ、自分だけで判断せずに上司に報告します。その場で約束できないことは、いつまでにお返事するかをお伝えします。", "あります。大学2年のとき、地域の子ども食堂で、月に2回、配膳と片づけを手伝いました。通ううちに、利用する家庭の事情がさまざまだと知りました。続けることで初めて見えることがあると感じました。", "祖母の通院に付き添ったときに、説明をゆっくり繰り返してくれた職員の方の姿を見たことです。その後、施設の見学に行き、実際の仕事の流れを確かめました。相手のペースに合わせて関わる仕事がしたいと考えるようになりました。", "すぐに結果が見えないことと、自分の気持ちの切り替えだと思います。実習で、何度関わっても反応が変わらない場面がありました。大変さを知ったうえで、それでも続けたいと思えたので、この仕事を選んでいます。", "決めつけずに、まず聞きます。それでも分からないときは、少し待ちます。実習で、話したがらない利用者の方に、隣で同じ作業をしながら待っていたら、しばらくして話しかけてくださったことがありました。", "気づいたことを、早めに共有することです。実習では、小さな変化でもメモに残して、その日のうちに指導の方に伝えるようにしていました。自分だけで判断しないことが、相手の安全につながると考えています。", "決まった時間に寝ることと、週に2回の散歩を続けています。気持ちが落ち込んだときは、一人で抱えずに友人に話すようにしています。長く働くために、自分の調子に早く気づくことを大切にしています。"];
 const cats=['すべて',...new Set(QS.map(q=>q[0]))];
 let qi=0,timer=null,t0=0;
 if(!S.ind)S.ind='IT・通信';
+if(!S.qa){S.qa={'':{}};for(const k in S.qm)if(S.qm[k]&&S.qm[k].memo)S.qa[''][k]=S.qm[k].memo}
+if(!S.qa[''])S.qa['']={};
+if(!S.qcos)S.qcos=[];if(S.qco===undefined)S.qco='';
 const INDS=[...new Set(QS.filter(q=>q[3]).map(q=>q[3]))];
 $('ind').innerHTML=INDS.map(x=>`<option ${x===S.ind?'selected':''}>${esc(x)}</option>`).join('');
 const okInd=i=>!QS[i][3]||QS[i][3]===S.ind;
 const pool=()=>QS.map((q,i)=>i).filter(i=>okInd(i)&&(S.qc==='すべて'||QS[i][0]===S.qc));
-$('ind').addEventListener('change',ev=>{S.ind=ev.target.value;save();qi=pool()[0];showQ()});
+const coNames=()=>{const L=[...S.qcos];if(!S.sample){S.ap.forEach(a=>L.push(a.co));S.cos.forEach(c=>L.push(c.n))}Object.keys(S.qa).forEach(k=>L.push(k));return [...new Set(L.map(x=>String(x||'').trim()).filter(Boolean))]};
+function coSel(){const L=coNames();if(S.qco&&!L.includes(S.qco))S.qco='';$('qCo').innerHTML=`<option value="">共通（どの会社でも使う答え）</option>`+L.map(n=>`<option value="${esc(n)}" ${n===S.qco?'selected':''}>${esc(n)}</option>`).join('')}
+const ansOf=(co,i)=>(S.qa[co]&&S.qa[co][i])||'';
+$('ind').addEventListener('change',ev=>{S.ind=ev.target.value;save();qi=pool()[0];showQ();sumT()});
+$('qCo').addEventListener('change',ev=>{S.qco=ev.target.value;save();showQ();sumT()});
+$('qCoAdd').addEventListener('click',()=>{const v=$('qCoNew').value.trim();if(!v)return;if(!S.qcos.includes(v))S.qcos.push(v);S.qco=v;$('qCoNew').value='';save();coSel();showQ();sumT();$('qAns').focus()});
+$('qCoNew').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('qCoAdd').click()}});
 function cat(){ $('cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===S.qc}" data-c="${esc(c)}">${esc(c)}</button>`).join('') }
+function countT(){const n=$('qAns').value.replace(/\s/g,'').length;$('qCount').textContent=n?`${n}字　声に出すと約${Math.max(5,Math.round(n/5/5)*5)}秒（60秒なら300字ほど）`:'まだ書いていません';
+  $('qCopyCommon').hidden=!(S.qco&&!$('qAns').value&&ansOf('',qi))}
 function showQ(){
   const q=QS[qi];$('qCat').textContent=(q[3]?q[0]+'・'+q[3]:q[0])+'　'+(pool().indexOf(qi)+1)+' / '+pool().length;
   $('qText').textContent=q[1];$('qWhy').textContent='答え方のこつ：'+q[2];
-  const m=S.qm[qi]||{};$('qMemo').value=m.memo||'';['c1','c2','c3'].forEach(c=>$(c).checked=!!m[c]);
-  qDoneT();
+  $('qEx').textContent=EXA[qi]||'';$('qExBox').open=false;
+  $('qAnsFor').textContent=S.qco?`「${S.qco}」向けの答え`:'共通の答え（どの会社でも使う）';
+  $('qAns').value=ansOf(S.qco,qi);
+  const m=S.qm[qi]||{};['c1','c2','c3'].forEach(c=>$(c).checked=!!m[c]);
+  countT();qDoneT();
   stop();$('timer').textContent='0:00';$('timer').classList.remove('over');$('tBar').style.width='0';
+  requestAnimationFrame(growAll);
 }
-function qDoneT(){const all=QS.map((q,i)=>i).filter(okInd);const done=all.filter(k=>S.qm[k]&&S.qm[k].c1&&S.qm[k].c2&&S.qm[k].c3).length;$('qDone').textContent=`3つとも確認できた質問：${done} / ${all.length}（${S.ind}を含む）`}
+function qDoneT(){const all=QS.map((q,i)=>i).filter(okInd);const w=all.filter(k=>ansOf(S.qco,k)||ansOf('',k)).length;$('qDone').textContent=`答えを書いた質問：${w} / ${all.length}`}
+function sumT(){
+  const all=QS.map((q,i)=>i).filter(okInd).filter(k=>ansOf(S.qco,k)||ansOf('',k));
+  $('sumTitle').textContent=S.qco?`「${S.qco}」の回答まとめ`:'共通の回答まとめ';
+  $('sumNote').textContent=all.length?(S.qco?'この会社向けに書いた答えを先に、まだ書いていない質問は共通の答えを出しています。面接の前の見返しに使ってください。丸暗記するより、最初の一文と場面だけ確かめるのがおすすめです。':'どの会社でも使う答えのまとめです。上で会社を選ぶと、その会社向けのまとめになります。'):'まだ答えがありません。上で質問を選んで、答えを書いてみましょう。';
+  $('sumList').innerHTML=all.map(k=>{const own=ansOf(S.qco,k);return `<div class="sum"><b>${esc(QS[k][1])}${S.qco?`<span class="tag">${own?'この会社向け':'共通'}</span>`:''}</b><p>${esc(own||ansOf('',k))}</p><div class="row" style="margin-top:6px"><button type="button" class="small ghost" data-qgo="${k}">この答えを直す</button></div></div>`}).join('');
+  $('sumCopy').hidden=!all.length;
+}
+function sumText(){const all=QS.map((q,i)=>i).filter(okInd).filter(k=>ansOf(S.qco,k)||ansOf('',k));return (S.qco?`${S.qco}　回答まとめ`:'共通の回答まとめ')+'\n\n'+all.map(k=>`■ ${QS[k][1]}\n${ansOf(S.qco,k)||ansOf('',k)}`).join('\n\n')}
+$('sumCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sumText());$('sumCopy').textContent='コピーしました'}catch(e){$('sumCopy').textContent='コピーできませんでした'}setTimeout(()=>$('sumCopy').textContent='まとめをコピー',1800)});
+$('sumList').addEventListener('click',ev=>{const b=ev.target.closest('[data-qgo]');if(!b)return;qi=+b.dataset.qgo;if(S.qc!=='すべて'&&QS[qi][0]!==S.qc){S.qc='すべて';save();cat()}showQ();$('card').scrollIntoView({behavior:'smooth',block:'start'})});
 function stop(){clearInterval(timer);timer=null;$('tStart').textContent='話しはじめる'}
 function tick(){
   const s=Math.floor((Date.now()-t0)/1000);
@@ -657,12 +705,14 @@ function tick(){
   $('tBar').style.width=Math.min(100,s/60*100)+'%';
 }
 $('tStart').addEventListener('click',()=>{if(timer){stop();return}t0=Date.now();tick();timer=setInterval(tick,250);$('tStart').textContent='話し終えた'});
-$('qNext').addEventListener('click',()=>{const p=pool();qi=p[(p.indexOf(qi)+1)%p.length];showQ()});
+const step=d=>{const p=pool();qi=p[(p.indexOf(qi)+d+p.length)%p.length];showQ()};
+$('qNext').addEventListener('click',()=>step(1));$('qPrev').addEventListener('click',()=>step(-1));
 $('cats').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;S.qc=b.dataset.c;save();cat();qi=pool()[0];showQ()});
-const qSave=()=>{S.qm[qi]={memo:$('qMemo').value,c1:$('c1').checked,c2:$('c2').checked,c3:$('c3').checked};save();
-  qDoneT()};
-['c1','c2','c3'].forEach(c=>$(c).addEventListener('change',qSave));$('qMemo').addEventListener('input',qSave);
-cat();qi=pool()[0];showQ();
+const qSave=()=>{S.qm[qi]={c1:$('c1').checked,c2:$('c2').checked,c3:$('c3').checked};save()};
+['c1','c2','c3'].forEach(c=>$(c).addEventListener('change',qSave));
+$('qAns').addEventListener('input',()=>{const v=$('qAns').value;if(!S.qa[S.qco])S.qa[S.qco]={};if(v)S.qa[S.qco][qi]=v;else delete S.qa[S.qco][qi];save();countT();qDoneT();sumT()});
+$('qCopyCommon').addEventListener('click',()=>{$('qAns').value=ansOf('',qi);$('qAns').dispatchEvent(new Event('input',{bubbles:true}));$('qAns').focus()});
+coSel();cat();qi=pool()[0];showQ();sumT();
 
 /* compare */
 function critT(){
