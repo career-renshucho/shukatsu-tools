@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>就活の練習帳</title>
+<meta name="description" content="就活の準備を6つのステップで進める練習用のページ。経験メモからガクチカの下書きをつくり、面接の質問に声に出して答え、会社を自分の物差しで比べます。無料・登録なし。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="キャリアの練習帳">
+<meta property="og:title" content="就活の練習帳">
+<meta property="og:description" content="就活の準備を6つのステップで進める練習用のページ。ガクチカの下書き、面接練習、会社くらべ、応募の記録、メール文例。無料・登録なし。">
+<meta property="og:url" content="https://career-renshucho.github.io/shukatsu-tools/renshucho/">
+<meta property="og:image" content="https://career-renshucho.github.io/shukatsu-tools/renshucho/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://career-renshucho.github.io/shukatsu-tools/renshucho/ogp.png">
 <meta name="claude:search" content="就職活動中の学生が自分で使う練習アプリ。経験メモからガクチカの下書きを作り、面接の質問カード（共通と業界別）を60秒タイマーで練習し、企業を自分の物差しで点数比較し、応募の進み具合を記録する。就活メールの文例と、業界地図、キャリア相談への入口もある。白地に深い緑と朱色のノート風の画面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -121,13 +132,21 @@ nav a[aria-current]{border-bottom-color:var(--c,var(--main))}
 .nextbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1.5px solid var(--line)}
 .nextbar a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;font-weight:700;text-decoration:none;color:var(--sub)}
 .nextbar a.nx{background:var(--nc);color:var(--bg)}
+.kd{display:inline-block;font-size:12px;line-height:1.5;font-weight:900;padding:0 8px;border-radius:999px;border:1.5px solid var(--c,var(--sub));color:var(--c,var(--sub));white-space:nowrap}
+nav a .kd{font-size:11px;padding:0 6px}
+.gh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 0;font-size:19px}
+.gh .kd{border-color:var(--ink);color:var(--ink);font-size:13px}
+.gh small{font-weight:400;color:var(--sub);font-size:14px}
+.flow p{margin:0}.flow .out{font-size:14px;color:var(--sub)}
+.guide p{margin:4px 0 0}
+.sample{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:-8px 0 20px;padding:10px 14px;border-radius:10px;border:1.5px dashed var(--acc);font-size:15px}
 /* home */
 .sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px;margin:10px 0 8px}
 .sit button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);text-align:left;font-weight:700;padding:12px 14px}
 .sit button[aria-pressed=true]{border-color:var(--ink);background:var(--panel)}
 .rec{min-height:1.6em;font-weight:700;margin:6px 0 0}
 .rec a{color:var(--ink)}
-.flow{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
+.flow{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
 .flow li{cursor:pointer;border-radius:14px;padding:16px;display:grid;gap:8px;border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--bg))}
 .flow li.hl{outline:3px solid var(--c);outline-offset:2px}
 .flow h3{display:flex;gap:10px;align-items:center;margin:0;font-size:19px}
@@ -147,7 +166,7 @@ footer p{max-width:1240px;margin:4px auto}
 <body>
 <header>
   <h1>就活の練習帳</h1>
-  <p>就活でやることを6つのステップに分けました。順番に進めると、ESに書ける文章、面接で話す要点、会社を選ぶ物差しが手元に残ります。</p>
+  <p>就活の準備を6つのページに分けました。自分で書いてつくるページが4つ、見て知るページが1つ、声に出して練習するページが1つです。</p>
   <nav id="tabs">
     <a href="#start">はじめに</a>
     <a href="#keiken" class="s1"><span class="num">1</span>経験メモ</a>
@@ -161,16 +180,16 @@ footer p{max-width:1240px;margin:4px auto}
 
 <main>
 <section id="start">
-  <h2>今のあなたは、どれに近いですか</h2>
-  <p class="lead" style="margin-bottom:4px">押すと、おすすめのステップがすぐに開きます。下のカードから選んで始めてもかまいません。</p>
+  <h2>今日は、何をしますか</h2>
+  <p class="lead" style="margin-bottom:4px">迷ったら、今の状況に近いものを押してください。そのとき使うページが開きます。</p>
   <div class="sit" id="sit"></div>
   <p class="rec" id="rec"></p>
-  <ol class="flow" id="flow"></ol>
+  <div id="flow"></div>
 </section>
 
 <section id="keiken" class="s1" hidden>
   <h2>小さな経験から、話せる材料をつくる</h2>
-  <p class="lead">「大したことはしていない」と感じる経験ほど、具体的に書くと話せます。5つの欄を埋めると、右側にガクチカ・自己PRの下書きができます。</p>
+  <p class="lead">左の欄に書くと、右に下書きができていきます。「大したことはしていない」と感じる経験ほど、具体的に書くと話せます。</p>
   <div class="cols">
     <div class="panel">
       <div class="row" style="justify-content:space-between"><h3 style="margin:0">書いた経験</h3><button class="small ghost" id="exNew">＋ 新しい経験</button></div>
@@ -210,7 +229,7 @@ footer p{max-width:1240px;margin:4px auto}
 
 <section id="mensetsu" class="s3" hidden>
   <h2>1問60秒で、声に出して答える</h2>
-  <p class="lead">共通の質問16問に加えて、8業界×5問の業界別の質問があります。カードの質問に、声に出して答えてみてください。60秒を過ぎると時計が赤くなります。答えた後に3つの確認をして、話した要点をメモしておきます。</p>
+  <p class="lead">「話しはじめる」を押して、カードの質問に声に出して答えます。60秒を過ぎると時計が赤くなります。答えた後に、右の3つを確かめて、要点だけメモします。質問は共通16問と、8業界×5問です。</p>
   <div class="row" style="margin:0 0 10px;align-items:flex-end;gap:12px">
     <label for="ind" style="margin:0;flex:0 1 18em">志望する業界<small>選んだ業界の質問が「業界別」と「すべて」に入ります</small></label>
     <select id="ind" style="flex:0 1 16em"></select>
@@ -308,7 +327,7 @@ footer p{max-width:1240px;margin:4px auto}
 
 <section id="chizu" class="s2" hidden>
   <h2>業界地図：社会の中で、どこを担う仕事か</h2>
-  <p class="lead">業界を「つくる・とどける・ささえる・つたえる・まもる」の5つに分けました。業界を押すと、主な分野、職種、1年目の仕事の例、調べ方が出ます。どの業界にも営業・事務・企画・技術の仕事があるので、業界と職種は別々に考えてかまいません。</p>
+  <p class="lead">読むだけのページです。気になる業界を押すと、主な分野、職種、1年目の仕事の例、調べ方が出ます。どの業界にも営業・事務・企画・技術の仕事があるので、業界と職種は別々に考えてかまいません。</p>
   <div class="panel" style="margin:0 0 18px"><b>どんな会社があるか、売上高と一緒に見たいとき</b><p class="note" style="margin:4px 0 10px">12業界・233社の主な企業を、売上高の棒グラフで並べた「就活の業界地図」を別のページで開けます。</p><a href="../gyokai-map/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--main);color:var(--bg);font-weight:700;text-decoration:none">業界地図（企業と売上高）を開く</a></div>
   <div class="map" id="map"></div>
   <div class="panel det" id="det" style="margin-top:18px"></div>
@@ -404,7 +423,7 @@ const SAMPLE={
  cos:[{n:'A社（IT）',s:[5,4,3,3]},{n:'B社（銀行）',s:[4,3,2,4]}],
  ap:[{id:1,co:'A社（IT）',st:3,date:'',next:'一次面接',memo:'説明会で、1年目は先輩と顧客先に同行すると聞いた。'},{id:2,co:'C社（出版）',st:2,date:'',next:'ESの締切',memo:''},{id:3,co:'B社（銀行）',st:6,date:'',next:'内定の返事',memo:'返事の期限を確かめる。'}],
  qm:{},
- qc:'すべて',ind:'IT・通信'
+ qc:'すべて',ind:'IT・通信',sample:true
 };
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -414,19 +433,21 @@ SAMPLE.ap[0].date=addDays(2);SAMPLE.ap[1].date=addDays(6);SAMPLE.ap[2].date=addD
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.ex)S=JSON.parse(JSON.stringify(SAMPLE));
+if(S.sample===undefined)S.sample=JSON.stringify(S.ex)===JSON.stringify(SAMPLE.ex);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* tabs */
 const STEPS=[
- {id:'keiken',t:'経験メモ',do:'アルバイト・ゼミ・サークルなど、自分の経験を5つの質問に答えて書く',out:'ESにそのまま下書きとして使える、ガクチカ・自己PRの文章（300字前後）'},
- {id:'chizu',t:'業界地図',do:'13の業界を見比べて、仕事の中身と1年目の仕事を知る',out:'気になる業界のメモ。面接練習で使う業界が決まる'},
- {id:'mensetsu',t:'面接練習',do:'質問カードに60秒で、声に出して答える',out:'質問ごとの「話す要点」メモと、練習できた質問の数'},
- {id:'kurabe',t:'会社くらべ',do:'自分が大事にしたいことを決めて、会社ごとに点をつける',out:'自分の物差しで計算した、会社ごとの合計点の棒グラフ'},
- {id:'kiroku',t:'応募の記録',do:'応募した会社と、次の予定・段階を書く',out:'予定の近い順の一覧。3日以内の予定は色で知らせる'},
- {id:'bunmen',t:'メール文例',do:'自分の名前と会社名を入れて、送りたい場面を選ぶ',out:'コピーしてすぐ送れる、お礼・日程調整・辞退などのメール本文'}
+ {id:'keiken',t:'経験メモ',k:'書く',do:'アルバイト・ゼミ・サークルなどの経験を、5つの質問に答えて書きます。',out:'ガクチカ・自己PRの下書き（300字前後）'},
+ {id:'chizu',t:'業界地図',k:'見る',do:'13の業界を押して、仕事の中身と1年目の仕事の例を読みます。書くものはありません。',out:'気になる業界が見つかる'},
+ {id:'mensetsu',t:'面接練習',k:'話す',do:'質問カードに、60秒で声に出して答えます。書くのは、話した要点のメモだけです。',out:'質問ごとの要点メモ'},
+ {id:'kurabe',t:'会社くらべ',k:'書く',do:'大事にしたいことに重みをつけて、会社ごとに点を入れます。',out:'会社ごとの合計点の棒グラフ'},
+ {id:'kiroku',t:'応募の記録',k:'書く',do:'応募した会社と、次の予定を書きます。',out:'予定が近い順の一覧'},
+ {id:'bunmen',t:'メール文例',k:'書く',do:'自分の名前と会社名を入れて、送りたい場面を選びます。',out:'コピーして使えるメール本文'}
 ];
+const KD=k=>`<span class="kd">${k}</span>`;
 const SIT=[
  ['まだ何も始めていない',[1,2],'まずは経験を一つ書いてみましょう。次に業界地図で気になる業界を探します。'],
  ['ESを書かなければいけない',[1],'経験メモで、ガクチカ・自己PRの下書きを作りましょう。'],
@@ -438,38 +459,56 @@ let sitI=-1;
 const views=['start',...STEPS.map(x=>x.id)];
 function stat(i){
   try{
-  if(i===0){const n=S.ex.filter(e=>e.strength&&e.change).length;return n?`書けた経験：${n}件`:'まだ書いていません'}
-  if(i===1)return `面接練習の業界：${S.ind}`;
+  const ex=S.sample?'（架空の例）':'';
+  if(i===0){const n=S.ex.filter(e=>e.strength&&e.change).length;return n?`書けた経験：${n}件${ex}`:'まだ書いていません'}
+  if(i===1)return '';
   if(i===2){const n=Object.keys(S.qm).filter(k=>S.qm[k].c1&&S.qm[k].c2&&S.qm[k].c3).length;return `3つとも確認できた質問：${n}問`}
-  if(i===3)return `くらべている会社：${S.cos.length}社`;
-  if(i===4){const n=S.ap.filter(a=>a.st!==7).length;return `進んでいる応募：${n}社`}
+  if(i===3)return S.cos.length?`くらべている会社：${S.cos.length}社${ex}`:'まだ会社を入れていません';
+  if(i===4){const n=S.ap.filter(a=>a.st!==7).length;return n?`進んでいる応募：${n}社${ex}`:'まだ応募を書いていません'}
   if(i===5)return S.prof&&S.prof.name?'名前を登録済み':'名前はまだ入れていません';
   }catch(e){return ''}
 }
-const io=x=>`<div class="io"><div><small>やること</small>${esc(x.do)}</div><div class="ar" aria-hidden="true">→</div><div><small>できあがるもの</small>${esc(x.out)}</div></div>`;
+const io=x=>`<p><b>ここですること：</b>${esc(x.do)}</p><p><b>できるもの：</b>${esc(x.out)}</p>`;
+const card=(x,i,hl)=>`<li data-go="${x.id}" class="s${i+1} tint ${hl.includes(i+1)?'hl':''}"><h3><span class="num">${i+1}</span>${x.t}${KD(x.k)}</h3><p>${esc(x.do)}</p><p class="out">できるもの：${esc(x.out)}</p><div class="st">${esc(stat(i))}</div><a class="open" href="#${x.id}">${x.t}をひらく</a></li>`;
 function home(){
   $('sit').innerHTML=SIT.map((x,i)=>`<button aria-pressed="${i===sitI}" data-sit="${i}">${esc(x[0])}</button>`).join('');
   const hl=sitI<0?[]:SIT[sitI][1];
   $('rec').innerHTML=sitI<0?'':`おすすめ：${hl.map(n=>`<a href="#${STEPS[n-1].id}">ステップ${n} ${STEPS[n-1].t}</a>`).join(' → ')}　<span style="font-weight:400">${esc(SIT[sitI][2])}</span>`;
-  $('flow').innerHTML=STEPS.map((x,i)=>`<li data-go="${x.id}" class="s${i+1} tint ${hl.includes(i+1)?'hl':''}"><h3><span class="num">${i+1}</span>${x.t}</h3>${io(x)}<div class="st">${esc(stat(i))}</div><a class="open" href="#${x.id}">ステップ${i+1}をひらく</a></li>`).join('');
+  const grp=(k)=>STEPS.map((x,i)=>[x,i]).filter(([x])=>k.includes(x.k)).map(([x,i])=>card(x,i,hl)).join('');
+  $('flow').innerHTML=`<h3 class="gh"><span class="kd">書く</span>自分で書いて、つくるページ<small>書いたものが手元に残ります</small></h3><ol class="flow">${grp(['書く'])}</ol>`
+   +`<h3 class="gh"><span class="kd">見る</span><span class="kd">話す</span>見て知るページ・声に出して練習するページ</h3><ol class="flow">${grp(['見る','話す'])}</ol>`;
 }
 $('sit').addEventListener('click',e=>{const b=e.target.closest('[data-sit]');if(!b)return;sitI=+b.dataset.sit;go(STEPS[SIT[sitI][1][0]-1].id)});
 $('flow').addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('li[data-go]');if(li)go(li.dataset.go)});
 STEPS.forEach((x,i)=>{
   const sec=$(x.id);
   const g=document.createElement('div');g.className='guide tint';
-  g.innerHTML=`<span class="num">${i+1}</span><div style="flex:1"><b class="t">ステップ${i+1}　${x.t}</b>${io(x)}</div>`;
+  g.innerHTML=`<span class="num">${i+1}</span><div style="flex:1"><b class="t">ステップ${i+1}　${x.t}　${KD(x.k)}</b>${io(x)}</div>`;
+  const tab=document.querySelector(`#tabs a[href="#${x.id}"]`);if(tab)tab.insertAdjacentHTML('beforeend',KD(x.k));
   sec.prepend(g);
   const nx=STEPS[i+1];
   const b=document.createElement('div');b.className='nextbar';
   b.innerHTML=`<a href="#start">← はじめにもどる</a>${nx?`<a class="nx s${i+2}" style="--nc:var(--c)" href="#${nx.id}">次は ステップ${i+2}　${nx.t} →</a>`:''}`;
   sec.append(b);
 });
+function sampleBar(v){
+  document.querySelectorAll('.sample').forEach(b=>b.remove());
+  if(!S.sample||!['keiken','kurabe','kiroku'].includes(v))return;
+  const d=document.createElement('div');d.className='sample';
+  d.innerHTML='<span>いま入っているのは、使い方を見せるための<b>架空の例</b>です。</span><button class="small" data-clear="1">例を消して、自分の分を書く</button>';
+  $(v).querySelector('.guide').after(d);
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-clear]'))return;
+  S.ex=[{id:1,title:'',scene:'',did:'',change:'',result:'',strength:''}];S.cur=1;S.cos=[];S.ap=[];S.sample=false;save();
+  exLoad();cmp();apReset();apList();sampleBar('');
+  const f=document.querySelector('main section:not([hidden]) input,main section:not([hidden]) textarea');if(f)f.focus();
+});
 function go(v){
   if(!views.includes(v))v='start';
   views.forEach(x=>{$(x).hidden=x!==v});
   document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(v==='start')home();else recBar(v);
+  if(v==='start')home();else{recBar(v);sampleBar(v)}
   try{history.replaceState(null,'','#'+v)}catch(e){}
   scrollTo(0,0);
   const t=document.querySelector('#tabs a[aria-current]');if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});
