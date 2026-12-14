@@ -42,7 +42,7 @@ label{display:block;font-weight:700;margin:14px 0 4px}
 label small{font-weight:400;color:var(--sub);display:block}
 input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 textarea{min-height:76px;resize:vertical}
-input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--main) 55%,transparent);outline-offset:1px}
 button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--main);background:var(--main);color:var(--onmain);cursor:pointer}
 button.ghost{background:transparent;color:var(--main)}
 button:disabled{opacity:.45;cursor:default}
@@ -155,18 +155,21 @@ textarea{overflow:hidden;line-height:1.7}
 main input:not([type=radio]):not([type=checkbox]),main textarea,main select{border:2px solid color-mix(in srgb,var(--ink) 40%,var(--bg));background:var(--bg);box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
 main ::placeholder{color:color-mix(in srgb,var(--ink) 50%,var(--bg));opacity:1}
 main .need{min-height:52px}main textarea.need{min-height:128px}
-main .need.need.need:placeholder-shown{background:color-mix(in srgb,var(--acc) 9%,var(--bg));border-color:var(--acc);border-left-width:7px}
-main .need.need.need:not(:placeholder-shown){border-color:var(--main)}
-label:has(+ .need)::before{float:right;margin-left:8px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.7}
-label:has(+ .need:placeholder-shown)::before{content:"ここに書く";background:var(--acc);color:var(--bg)}
-label:has(+ .need:not(:placeholder-shown))::before{content:"✓ 書けた";background:transparent;color:var(--main);border:1.5px solid var(--main)}
+main .need.need.need:placeholder-shown{background:color-mix(in srgb,var(--main) 5%,var(--bg));border-color:color-mix(in srgb,var(--main) 45%,var(--line))}
+main .need.need.need:not(:placeholder-shown){border-color:var(--line)}
+label:has(+ .need)::before{float:right;margin-left:8px;font-size:12px;font-weight:700;line-height:1.9}
+label:has(+ .need:placeholder-shown)::before{content:"まだ";color:var(--sub);font-weight:400}
+label:has(+ .need:not(:placeholder-shown))::before{content:"✓ 書けた";color:var(--main)}
 .egl{margin-top:4px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));font-size:13.5px;line-height:1.6}
 .egl b{display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;border:1px solid var(--sub);font-size:12px;font-weight:700}
 #exHead{margin:0}#exList:empty{display:none}
 #exList li{border:0;background:color-mix(in srgb,var(--main) 9%,var(--bg));padding:8px 12px}
 #exList li.on{background:color-mix(in srgb,var(--main) 20%,var(--bg))}
 #exList .now{font-size:13px;font-weight:700;color:var(--main)}
-.draft.eg{color:var(--sub)}.egnote{font-size:14px;margin:0 0 8px;padding:8px 10px;border-radius:8px;border:1.5px dashed var(--acc)}
+.draft.eg{color:var(--sub)}.egnote{font-size:14px;margin:0 0 8px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+.bars.eg div,.egli>*:not(.egcap){opacity:.5}.egcap{margin:0 0 6px;font-size:13.5px;color:var(--sub)}.egcap b{display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;border:1px solid var(--sub);font-size:12px}
+main ::placeholder{color:color-mix(in srgb,var(--ink) 38%,var(--bg))}
+.ai a{margin-right:12px}
 .fx{display:flex;justify-content:flex-end;gap:8px;margin-top:4px;min-height:0}
 .fx button{min-height:40px;padding:4px 12px;font-size:14px;background:transparent;color:var(--sub);border-color:var(--line)}
 .fx button[hidden]{display:none}
@@ -359,7 +362,7 @@ footer p{max-width:1240px;margin:4px auto}
     <div class="panel">
       <h3 id="apFormTitle">応募を足す</h3>
       <form id="apForm">
-        <label for="apCo">会社名</label><input id="apCo" required>
+        <label for="apCo">会社名</label><input id="apCo" required placeholder="例：A社（IT）">
         <label for="apStage">今の段階</label><select id="apStage"></select>
         <label for="apDate">次の予定日</label><input id="apDate" type="date">
         <label for="apNext">次にすること</label><input id="apNext" placeholder="例：ESの提出、一次面接">
@@ -385,6 +388,14 @@ footer p{max-width:1240px;margin:4px auto}
     <div>
       <div class="mail" id="mail"></div>
       <div class="row" style="justify-content:space-between;margin-top:8px"><span class="note" id="mailTip"></span><button id="copyMail">本文をコピー</button></div>
+      <div class="panel ai" style="margin-top:18px">
+        <h3>文例にない事情があるとき</h3>
+        <p class="note" style="margin-top:0">日程の理由や、返事が遅れたおわびなど、文例に合わない事情があるときは、ChatGPT・Gemini・Claudeなどの生成AIに、いま選んでいる文例を直してもらうのが早いです。</p>
+        <label for="aiWant">どう直したいか<small>空欄でも使えます</small></label><input id="aiWant" placeholder="例：ゼミの発表と重なったので、別の日をお願いしたい">
+        <div class="row" style="margin-top:10px"><button id="aiCopy">AIに頼む文をコピー</button></div>
+        <p class="note">コピーした文を、AIの画面に貼って送ります。開く：<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></p>
+        <p class="note">名前・大学・会社名は「〇〇」のままコピーされます。AIには自分や相手が分かる情報を入れず、返ってきた文に自分で書き戻してください。敬語や日付がずれることがあるので、送る前に必ず読み直してください。</p>
+      </div>
     </div>
   </div>
 </section>
@@ -414,7 +425,7 @@ footer p{max-width:1240px;margin:4px auto}
 </section>
 
 <footer>
-  <p>欄の上の「例」と、会社くらべ・応募の記録に最初から入っている内容は、使い方を見せるための架空の例です。自分の分を書くと、例は自動で消えます。</p>
+  <p>灰色の「例」と「見本」は、使い方を見せるための架空のものです。欄には何も入っていないので、消す必要はありません。</p>
   <p>書いた内容はこの端末のこのブラウザの中にだけ保存され、ほかの人には見えません。ほかの端末には引き継がれないので、大事な下書きはコピーして手元にも残してください。</p>
 </footer>
 
@@ -496,12 +507,13 @@ SAMPLE.ap[0].date=addDays(2);SAMPLE.ap[1].date=addDays(6);SAMPLE.ap[2].date=addD
 
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!S.ex)S=JSON.parse(JSON.stringify(SAMPLE));
 const BLANK=()=>({id:1,title:'',scene:'',did:'',change:'',result:'',strength:''});
+if(!S||!S.ex)S={ex:[BLANK()],cur:1,crit:[{n:'',w:3},{n:'',w:2},{n:'',w:2}],cos:[],ap:[],qm:{},qc:'すべて',ind:'IT・通信',sample:false,m6:1};
 S.ex.forEach(e=>{if(e.id===1)for(const k of ['title','scene','did','change','result','strength'])if(e[k]&&e[k]===SAMPLE.ex[0][k])e[k]=''});
 const isSC=()=>S.cos.length>0&&S.cos.map(c=>c.n).join('|')===SAMPLE.cos.map(c=>c.n).join('|');
 const isSA=()=>S.ap.length>0&&S.ap.map(a=>a.id+a.co).join('|')===SAMPLE.ap.map(a=>a.id+a.co).join('|');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!S.m6){if(isSC()){S.cos=[];S.crit=S.crit.filter((c,i)=>!(SAMPLE.crit[i]&&c.n===SAMPLE.crit[i].n));while(S.crit.length<3)S.crit.push({n:'',w:2})}if(isSA())S.ap=[];S.sample=false;S.m6=1;save()}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -646,7 +658,7 @@ function cut(s){return String(s||'').trim().replace(/[。.]$/,'')}
 function draft(){
   const e0=curEx();if(!e0){$('draft').textContent='';return}
   const keys=Object.keys(F),done=keys.filter(k=>String(e0[k]||'').trim()).length,empty=done===0;
-  $('exProg').innerHTML=empty?'色のついた6つの欄に書くと、右（スマホでは下）に下書きができます。灰色の「例」は見本で、消す必要はありません。':done===6?'<b>6つの欄がすべて書けました。</b>下書きを見て、言葉を直しましょう。':`6つの欄のうち <b>${done}つ</b> 書けました。あと${6-done}つです。`;
+  $('exProg').innerHTML=empty?'6つの欄に書くと、右（スマホでは下）に下書きができます。灰色の「例」は見本で、消す必要はありません。':done===6?'<b>6つの欄がすべて書けました。</b>下書きを見て、言葉を直しましょう。':`6つの欄のうち <b>${done}つ</b> 書けました。あと${6-done}つです。`;
   $('egNote').hidden=!empty;$('draft').classList.toggle('eg',empty);$('copyDraft').disabled=empty;$('copyDraft').textContent='下書きをコピー';
   const e=empty?SAMPLE.ex[0]:e0;
   const t=document.querySelector('input[name=dtype]:checked').value;
@@ -745,31 +757,37 @@ $('qCopyCommon').addEventListener('click',()=>{$('qAns').value=ansOf('',qi);$('q
 coSel();cat();qi=pool()[0];showQ();sumT();
 
 /* compare */
+const EGC=['1年目から人と話す仕事がある','転勤が少ない','休みが取りやすい','教える・説明する場面が多い','給与'];
+const named=()=>S.crit.some(c=>c.n.trim());
 function critT(){
-  $('critTable').tBodies[0].innerHTML=S.crit.map((c,i)=>`<tr><td><input data-cn="${i}" value="${esc(c.n)}" aria-label="物差し${i+1}"></td><td><select data-cw="${i}" aria-label="重み">${[1,2,3].map(w=>`<option ${w===c.w?'selected':''}>${w}</option>`).join('')}</select></td><td><button class="small ghost" data-cd="${i}">消す</button></td></tr>`).join('');
+  $('critTable').tBodies[0].innerHTML=S.crit.map((c,i)=>`<tr><td><input data-cn="${i}" value="${esc(c.n)}" placeholder="例：${EGC[i%EGC.length]}" aria-label="物差し${i+1}"></td><td><select data-cw="${i}" aria-label="重み">${[1,2,3].map(w=>`<option ${w===c.w?'selected':''}>${w}</option>`).join('')}</select></td><td><button class="small ghost" data-cd="${i}">消す</button></td></tr>`).join('');
 }
 function scoreT(){
-  const head=`<tr><th>物差し</th>${S.cos.map((c,j)=>`<th><input data-on="${j}" value="${esc(c.n)}" aria-label="会社名${j+1}" style="min-width:8em"></th>`).join('')}</tr>`;
-  const body=S.crit.map((c,i)=>`<tr><td>${esc(c.n||'（未入力）')}<span class="note">　×${c.w}</span></td>${S.cos.map((co,j)=>`<td><select data-s="${j},${i}" aria-label="${esc(co.n)}の${esc(c.n)}">${[1,2,3,4,5].map(v=>`<option ${v===(co.s[i]||3)?'selected':''}>${v}</option>`).join('')}</select></td>`).join('')}</tr>`).join('');
+  if(!S.cos.length){$('scoreTable').innerHTML='<tr><td class="note" style="border:0">まだ会社を入れていません。下の「＋ 会社を足す」を押すと、点をつける表が出ます。</td></tr>';return}
+  const head=`<tr><th>物差し</th>${S.cos.map((c,j)=>`<th><input data-on="${j}" value="${esc(c.n)}" placeholder="例：A社（IT）" aria-label="会社名${j+1}" style="min-width:8em"></th>`).join('')}</tr>`;
+  const body=named()?S.crit.map((c,i)=>c.n.trim()?`<tr><td>${esc(c.n)}<span class="note">　×${c.w}</span></td>${S.cos.map((co,j)=>`<td><select data-s="${j},${i}" aria-label="${esc(co.n)}の${esc(c.n)}">${[1,2,3,4,5].map(v=>`<option ${v===(co.s[i]||3)?'selected':''}>${v}</option>`).join('')}</select></td>`).join('')}</tr>`:'').join(''):`<tr><td class="note" colspan="${S.cos.length+1}">上の「自分の物差し」を1つ書くと、ここで点をつけられます。</td></tr>`;
   const del=`<tr><td></td>${S.cos.map((c,j)=>`<td><button class="small ghost" data-od="${j}">外す</button></td>`).join('')}</tr>`;
   $('scoreTable').innerHTML=head+body+del;
 }
 function bars(){
-  const max=S.crit.reduce((a,c)=>a+c.w*5,0)||1;
-  const tot=S.cos.map(co=>({n:co.n,v:S.crit.reduce((a,c,i)=>a+c.w*(co.s[i]||3),0)}));
+  const eg=!S.cos.length||!named(),C=eg?SAMPLE.crit:S.crit.filter(c=>c.n.trim()),O=eg?SAMPLE.cos:S.cos.map(co=>({n:co.n,s:co.s.filter((x,i)=>S.crit[i]&&S.crit[i].n.trim())}));
+  const max=C.reduce((a,c)=>a+c.w*5,0)||1;
+  const tot=O.map(co=>({n:co.n||'（会社名はまだ）',v:C.reduce((a,c,i)=>a+c.w*(co.s[i]||3),0)}));
   const top=Math.max(...tot.map(t=>t.v));
-  $('bars').innerHTML=tot.map(t=>`<div class="${t.v===top?'top':''}"><em style="font-style:normal;font-weight:700">${esc(t.n)}</em><span style="width:${t.v/max*100}%"></span><b>${t.v}</b></div>`).join('');
-  $('barNote').textContent=`満点は${max}点。点が近いときは、点数より「一番の物差しでどちらが上か」を見てみましょう。点を入れてみて、結果に違和感があれば、それが本当に大事にしたいことの手がかりです。`;
+  $('bars').className='bars'+(eg?' eg':'');
+  $('bars').innerHTML=(eg?'<p class="egcap"><b>見本</b>架空のA社・B社で点をつけた場合の棒です</p>':'')+tot.map(t=>`<div class="${t.v===top?'top':''}"><em style="font-style:normal;font-weight:700">${esc(t.n)}</em><span style="width:${t.v/max*100}%"></span><b>${t.v}</b></div>`).join('');
+  $('barNote').textContent=eg?'物差しを書き、会社を足して点をつけると、見本が自分の棒に変わります。':`満点は${max}点。点が近いときは、点数より「一番の物差しでどちらが上か」を見てみましょう。点を入れてみて、結果に違和感があれば、それが本当に大事にしたいことの手がかりです。`;
 }
 function cmp(){critT();scoreT();bars()}
 document.getElementById('kurabe').addEventListener('input',ev=>{
   const t=ev.target,d=t.dataset;
-  if(d.cn!==undefined){S.crit[+d.cn].n=t.value;save();scoreT();bars();return}
+  if(d.cn!==undefined){S.crit[+d.cn].n=t.value;save();bars();return}
   if(d.on!==undefined){S.cos[+d.on].n=t.value;save();bars();return}
 });
 document.getElementById('kurabe').addEventListener('change',ev=>{
   const t=ev.target,d=t.dataset;
   if(d.cw!==undefined){S.crit[+d.cw].w=+t.value;save();scoreT();bars()}
+  if(d.cn!==undefined)scoreT();
   if(d.s!==undefined){const [j,i]=d.s.split(',').map(Number);S.cos[j].s[i]=+t.value;save();bars()}
 });
 document.getElementById('kurabe').addEventListener('click',ev=>{
@@ -778,23 +796,24 @@ document.getElementById('kurabe').addEventListener('click',ev=>{
   if(d.od!==undefined){S.cos.splice(+d.od,1);save();cmp()}
 });
 $('critAdd').addEventListener('click',()=>{S.crit.push({n:'',w:2});S.cos.forEach(c=>c.s.push(3));save();cmp();const ins=$('critTable').querySelectorAll('input');ins[ins.length-1].focus()});
-$('coAdd').addEventListener('click',()=>{if(isSC())S.cos=[];S.cos.push({n:'会社'+(S.cos.length+1),s:S.crit.map(()=>3)});save();cmp();sampleBar('kurabe')});
+$('coAdd').addEventListener('click',()=>{S.cos.push({n:'',s:S.crit.map(()=>3)});save();cmp();const ins=$('scoreTable').querySelectorAll('input[data-on]');ins[ins.length-1].focus()});
 cmp();
 
 /* tracker */
 let editId=null;
 $('apStage').innerHTML=STAGES.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
 function days(ds){if(!ds)return null;const [y,m,d]=ds.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,m-1,d)-t)/864e5)}
-function apList(){
-  const L=[...S.ap].sort((a,b)=>((a.st===7)-(b.st===7))||(a.date||'9').localeCompare(b.date||'9'));
-  $('apList').innerHTML=L.length?L.map(a=>{
+function apCard(a,eg){
     const n=days(a.date);
     const when=n===null?'予定日なし':n<0?`${-n}日前に過ぎた`:n===0?'今日':`あと${n}日`;
     const cls=a.st===7?'end':a.st===6?'done':'';
-    return `<li style="display:block"><div class="row" style="justify-content:space-between"><b>${esc(a.co)}</b><span class="stage ${cls}">${STAGES[a.st]}</span></div>
+    return `<li style="display:block"${eg?' class="egli" aria-hidden="true"':''}>${eg?'<p class="egcap"><b>見本</b>足すと、こういう形で並びます（架空の例）</p>':''}<div class="row" style="justify-content:space-between"><b>${esc(a.co)}</b><span class="stage ${cls}">${STAGES[a.st]}</span></div>
     <div class="steps">${STAGES.slice(0,7).map((s,i)=>`<i class="${i<=Math.min(a.st,6)&&a.st!==7?'f':''}"></i>`).join('')}</div>
-    <div class="row" style="justify-content:space-between;margin-top:6px"><span>${esc(a.next||'')}　<span class="${n!==null&&n>=0&&n<=3&&a.st!==7?'soon':'note'}">${esc(a.date||'')} ${when}</span></span><span class="row"><button class="small ghost" data-ae="${a.id}">直す</button><button class="small ghost" data-ad="${a.id}">消す</button></span></div>
-    ${a.memo?`<div class="note" style="margin-top:4px">${esc(a.memo)}</div>`:''}</li>`}).join(''):'<li>まだ応募がありません。右の欄から足してください。</li>';
+    <div class="row" style="justify-content:space-between;margin-top:6px"><span>${esc(a.next||'')}　<span class="${n!==null&&n>=0&&n<=3&&a.st!==7&&!eg?'soon':'note'}">${esc(a.date||'')} ${when}</span></span>${eg?'':`<span class="row"><button class="small ghost" data-ae="${a.id}">直す</button><button class="small ghost" data-ad="${a.id}">消す</button></span>`}</div>
+    ${a.memo?`<div class="note" style="margin-top:4px">${esc(a.memo)}</div>`:''}</li>`}
+function apList(){
+  const L=[...S.ap].sort((a,b)=>((a.st===7)-(b.st===7))||(a.date||'9').localeCompare(b.date||'9'));
+  $('apList').innerHTML=L.length?L.map(a=>apCard(a)).join(''):'<li style="display:block">まだ応募がありません。「応募を足す」の欄から足してください。</li>'+apCard(SAMPLE.ap[0],true);
 }
 function apReset(){editId=null;$('apForm').reset();$('apFormTitle').textContent='応募を足す';$('apSave').textContent='保存する'}
 $('apForm').addEventListener('submit',ev=>{ev.preventDefault();
@@ -943,6 +962,10 @@ function mail(){
   $('mail').innerHTML=`<b>件名：${esc(fill(t[1],t))}</b>${esc(fill(t[2],t))}`;
   $('mailTip').textContent='送るときの注意：'+t[3];
 }
+$('aiCopy').addEventListener('click',async()=>{const t=T[ti],P=S.prof;S.prof={name:'',univ:'',co:'',to:''};const sub=fill(t[1],t),body=fill(t[2],t);S.prof=P;
+  const w=$('aiWant').value.trim();
+  const q=`就職活動のメールを書いています。下の文例をもとに、${w?'次の事情に合わせて':'より自然で失礼のない文に'}書き直してください。\n\n${w?'【事情】\n'+w+'\n\n':''}【守ってほしいこと】\n・学生から企業の採用担当者に送るメールです。丁寧で、短く。\n・「〇〇」の部分は、あとで自分で書くのでそのまま残してください。\n・事実を付け足さないでください。分からないことは質問してください。\n・件名と本文を分けて出してください。\n\n【文例】\n件名：${sub}\n\n${body}`;
+  try{await navigator.clipboard.writeText(q);$('aiCopy').textContent='コピーしました。AIの画面に貼ってください'}catch(e){$('aiCopy').textContent='コピーできませんでした'}setTimeout(()=>$('aiCopy').textContent='AIに頼む文をコピー',3000)});
 $('tplList').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;ti=+b.dataset.t;mail()});
 $('copyMail').addEventListener('click',async()=>{const t=T[ti];try{await navigator.clipboard.writeText(fill(t[2],t));$('copyMail').textContent='コピーしました'}catch(e){$('copyMail').textContent='コピーできませんでした。本文を選んでコピーしてください'}setTimeout(()=>$('copyMail').textContent='本文をコピー',2500)});
 mail();
