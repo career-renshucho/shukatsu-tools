@@ -73,6 +73,7 @@ input:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--ink);ou
 .co .bar i{display:block;height:100%;border-radius:4px;background:var(--c)}
 .co .nt{font-size:14px;color:var(--sub)}
 .co .nt a{color:var(--sub)}
+.hitgo{font:inherit;font-size:.9em;font-weight:700;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
 .co.hit{background:color-mix(in srgb,var(--c) 14%,var(--bg));margin:0 -8px;padding:8px}
 .hide{display:none!important}
 .tm{display:grid;gap:6px;margin:0 0 18px}
@@ -247,12 +248,16 @@ fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)doc
  fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='clr'){fl.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));pf.value=''}else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');apply();const m=document.getElementById('main');if(m.getBoundingClientRect().top<0||b.id!=='clr')m.scrollIntoView()});
  pf.addEventListener('change',()=>{apply();document.getElementById('main').scrollIntoView()});}
 const q=document.getElementById('q'),hits=document.getElementById('hits');
+let HL=[],hi=0,jt=0;
+const jump=()=>{const c=HL[hi];if(!c)return;const bar=document.querySelector('.tools').offsetHeight,y=c.getBoundingClientRect().top+scrollY-bar-Math.max(12,(innerHeight-bar-c.offsetHeight)/3);scrollTo({top:Math.max(0,y),behavior:'instant'})};
+const hitT=()=>{const v=q.value.trim();hits.innerHTML=v?(HL.length?`<button type="button" class="hitgo" id="hitgo">${HL.length}件見つかりました${HL.length>1?`（${hi+1}件目）次へ ↓`:'　そこへ移動 ↓'}</button>`:'見つかりませんでした'):''};
 q.addEventListener('input',()=>{
- const v=q.value.trim().toLowerCase();let n=0,first=null;
- document.querySelectorAll('.co').forEach(c=>{const m=v&&c.dataset.n.includes(v);c.classList.toggle('hit',!!m);if(m){n++;first=first||c}});
- hits.textContent=v?(n?`${n}件見つかりました`:'見つかりませんでした'):'';
- if(first)first.scrollIntoView({block:'center'});
+ const v=q.value.trim().toLowerCase();HL=[];hi=0;
+ document.querySelectorAll('.co').forEach(c=>{const m=v&&c.dataset.n.includes(v)&&!c.classList.contains('hide');c.classList.toggle('hit',!!m);if(m)HL.push(c)});
+ hitT();clearTimeout(jt);jt=setTimeout(jump,250);
 });
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.blur();setTimeout(jump,350)}});
+hits.addEventListener('click',e=>{if(!e.target.closest('#hitgo'))return;if(HL.length>1&&document.activeElement!==q)hi=(hi+1)%HL.length;hitT();q.blur();jump()});
 }
 </script>
 </body>
