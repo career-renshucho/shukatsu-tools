@@ -45,6 +45,7 @@ textarea{min-height:76px;resize:vertical}
 input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--main);background:var(--main);color:var(--onmain);cursor:pointer}
 button.ghost{background:transparent;color:var(--main)}
+button:disabled{opacity:.45;cursor:default}
 button.small{min-height:36px;padding:4px 10px;font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .draft{white-space:pre-wrap;background:var(--bg);border:1.5px dashed var(--line);border-radius:10px;padding:14px;min-height:120px}
@@ -150,6 +151,16 @@ nav a .kd{font-size:11px;padding:0 6px}
 .guide p{margin:4px 0 0}
 .sample{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:-8px 0 20px;padding:10px 14px;border-radius:10px;border:1.5px dashed var(--acc);font-size:15px}
 textarea{overflow:hidden;line-height:1.7}
+.prog{margin:10px 0 0;font-size:14px;color:var(--sub)}.prog b{color:var(--main)}
+main input:not([type=radio]):not([type=checkbox]),main textarea,main select{border:2px solid color-mix(in srgb,var(--ink) 40%,var(--bg));background:var(--bg);box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
+main ::placeholder{color:color-mix(in srgb,var(--ink) 50%,var(--bg));opacity:1}
+main .need{min-height:52px}main textarea.need{min-height:128px}
+main .need.need.need:placeholder-shown{background:color-mix(in srgb,var(--acc) 9%,var(--bg));border-color:var(--acc);border-left-width:7px}
+main .need.need.need:not(:placeholder-shown){border-color:var(--main)}
+label:has(+ .need)::before{float:right;margin-left:8px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.7}
+label:has(+ .need:placeholder-shown)::before{content:"ここに書く";background:var(--acc);color:var(--bg)}
+label:has(+ .need:not(:placeholder-shown))::before{content:"✓ 書けた";background:transparent;color:var(--main);border:1.5px solid var(--main)}
+.draft.eg{color:var(--sub)}.egnote{font-size:14px;margin:0 0 8px;padding:8px 10px;border-radius:8px;border:1.5px dashed var(--acc)}
 .fx{display:flex;justify-content:flex-end;gap:8px;margin-top:4px;min-height:0}
 .fx button{min-height:40px;padding:4px 12px;font-size:14px;background:transparent;color:var(--sub);border-color:var(--line)}
 .fx button[hidden]{display:none}
@@ -167,6 +178,7 @@ textarea{overflow:hidden;line-height:1.7}
  .panel{padding:14px}
  input,textarea,select{padding:12px 12px;font-size:17px}
  textarea{min-height:112px}
+ main textarea.need{min-height:168px}
  button.small{min-height:44px;padding:6px 12px}
  label{margin-top:18px}
 }
@@ -224,18 +236,19 @@ footer p{max-width:1240px;margin:4px auto}
     <div class="panel">
       <div class="row" style="justify-content:space-between"><h3 style="margin:0">書いた経験</h3><button class="small ghost" id="exNew">＋ 新しい経験</button></div>
       <ul class="list" id="exList" style="margin-top:10px"></ul>
-      <label for="exTitle">経験の名前<small>例：書店のアルバイト、ゼミの班発表</small></label>
-      <input id="exTitle">
+      <p class="prog" id="exProg"></p>
+      <label for="exTitle">経験の名前<small>色のついた欄に書いていきます。うすい字は例なので、消さずにそのまま書き始められます</small></label>
+      <input id="exTitle" class="need" placeholder="例：書店のアルバイト（新刊のPOP）">
       <label for="exScene">どんな場面だった？<small>いつ・どこで・誰と。数字があれば入れる</small></label>
-      <textarea id="exScene"></textarea>
+      <textarea id="exScene" class="need" placeholder="例：大学1年から週3日、駅前の書店でアルバイト。レジと品出しのほか、新刊のPOPを任されている。"></textarea>
       <label for="exDid">自分がしたことは？<small>「チームで」ではなく「自分が」したこと</small></label>
-      <textarea id="exDid"></textarea>
+      <textarea id="exDid" class="need" placeholder="例：POPを書き、置く場所を決めている。お客さんが立ち止まる棚を、勤務中に気にして見るようにした。"></textarea>
       <label for="exChange">最初と比べて、何を変えた・工夫した？<small>「最初は〜だったが、今は〜」と書くと見つかりやすい</small></label>
-      <textarea id="exChange"></textarea>
+      <textarea id="exChange" class="need" placeholder="例：最初は店長に頼まれて字を書くだけだった。今は、立ち止まる人が少ない棚を見つけて、置き場所と言葉を自分で変えている。"></textarea>
       <label for="exResult">結果・まわりの反応は？<small>小さくてよい。人に言われた一言でも</small></label>
-      <textarea id="exResult"></textarea>
+      <textarea id="exResult" class="need" placeholder="例：担当した文庫の棚で、店長から「最近ここがよく売れる」と言われた。POPの書き方を後輩に教えるようになった。"></textarea>
       <label for="exStrength">そこから分かる自分の強みは？<small>一言で。例：相手の反応を見て、やり方を変えられる</small></label>
-      <input id="exStrength">
+      <input id="exStrength" class="need" placeholder="例：相手の反応を見て、やり方を変えられる">
       <a class="jump" href="#draftTop" data-jump="draftTop">できた下書きを見る ↓</a>
       <div class="row" style="margin-top:12px"><button class="ghost small" id="exDel">この経験を消す</button></div>
     </div>
@@ -246,6 +259,7 @@ footer p{max-width:1240px;margin:4px auto}
           <label class="check" style="margin:0"><input type="radio" name="dtype" value="gaku" checked> ガクチカ</label>
           <label class="check" style="margin:0"><input type="radio" name="dtype" value="pr"> 自己PR</label>
         </div>
+        <p class="egnote" id="egNote" hidden>下は、記入例からつくった<b>下書きの見本</b>です。左の欄に書くと、あなたの下書きに変わります。</p>
         <div class="draft" id="draft"></div>
         <div class="row" style="justify-content:space-between;margin-top:8px">
           <span class="count" id="draftCount"></span>
@@ -285,7 +299,7 @@ footer p{max-width:1240px;margin:4px auto}
     <div class="panel">
       <h3 id="qAnsTitle">自分の答え</h3>
       <label for="qAns" style="margin-top:0"><span id="qAnsFor"></span><small>話す順に、短い文で。全部を覚えるためではなく、要点を整理するために書きます</small></label>
-      <textarea id="qAns"></textarea>
+      <textarea id="qAns" class="need" placeholder="ここに自分の答えを書きます。上の「回答例を見る」は型の参考に。"></textarea>
       <div class="row" style="justify-content:space-between;margin-top:4px"><span class="count" id="qCount"></span><button type="button" class="small ghost" id="qCopyCommon" hidden>共通の答えを写して直す</button></div>
       <div class="say">
         <b>書いたら、声に出して確かめる</b><span class="note">　録音はしません。時間を計るだけです</span>
@@ -393,7 +407,7 @@ footer p{max-width:1240px;margin:4px auto}
 </section>
 
 <footer>
-  <p>最初に入っている内容は、使い方を見せるための架空の例です。書き換えても、消してもかまいません。</p>
+  <p>欄のうすい字と、会社くらべ・応募の記録に最初から入っている内容は、使い方を見せるための架空の例です。自分の分を書くと、例は自動で消えます。</p>
   <p>書いた内容はこの端末のこのブラウザの中にだけ保存され、ほかの人には見えません。ほかの端末には引き継がれないので、大事な下書きはコピーして手元にも残してください。</p>
 </footer>
 
@@ -476,7 +490,10 @@ SAMPLE.ap[0].date=addDays(2);SAMPLE.ap[1].date=addDays(6);SAMPLE.ap[2].date=addD
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.ex)S=JSON.parse(JSON.stringify(SAMPLE));
-if(S.sample===undefined)S.sample=JSON.stringify(S.ex)===JSON.stringify(SAMPLE.ex);
+const BLANK=()=>({id:1,title:'',scene:'',did:'',change:'',result:'',strength:''});
+if(JSON.stringify(S.ex)===JSON.stringify(SAMPLE.ex)){S.ex=[BLANK()];S.cur=1}
+const isSC=()=>S.cos.length>0&&S.cos.map(c=>c.n).join('|')===SAMPLE.cos.map(c=>c.n).join('|');
+const isSA=()=>S.ap.length>0&&S.ap.map(a=>a.id+a.co).join('|')===SAMPLE.ap.map(a=>a.id+a.co).join('|');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -502,12 +519,11 @@ let sitI=-1;
 const views=['start',...STEPS.map(x=>x.id)];
 function stat(i){
   try{
-  const ex=S.sample?'（架空の例）':'';
-  if(i===0){const n=S.ex.filter(e=>e.strength&&e.change).length;return n?`書けた経験：${n}件${ex}`:'まだ書いていません'}
+  if(i===0){const n=S.ex.filter(e=>e.strength&&e.change).length;return n?`書けた経験：${n}件`:'まだ書いていません'}
   if(i===1)return '';
   if(i===2){const n=new Set(Object.values(S.qa||{}).flatMap(o=>Object.keys(o))).size;return n?`答えを書いた質問：${n}問`:'まだ答えを書いていません'}
-  if(i===3)return S.cos.length?`くらべている会社：${S.cos.length}社${ex}`:'まだ会社を入れていません';
-  if(i===4){const n=S.ap.filter(a=>a.st!==7).length;return n?`進んでいる応募：${n}社${ex}`:'まだ応募を書いていません'}
+  if(i===3)return S.cos.length?`くらべている会社：${S.cos.length}社${isSC()?'（架空の例）':''}`:'まだ会社を入れていません';
+  if(i===4){const n=S.ap.filter(a=>a.st!==7).length;return n?`進んでいる応募：${n}社${isSA()?'（架空の例）':''}`:'まだ応募を書いていません'}
   if(i===5)return S.prof&&S.prof.name?'名前を登録済み':'名前はまだ入れていません';
   }catch(e){return ''}
 }
@@ -536,14 +552,14 @@ STEPS.forEach((x,i)=>{
 });
 function sampleBar(v){
   document.querySelectorAll('.sample').forEach(b=>b.remove());
-  if(!S.sample||!['keiken','kurabe','kiroku'].includes(v))return;
+  if(!((v==='kurabe'&&isSC())||(v==='kiroku'&&isSA())))return;
   const d=document.createElement('div');d.className='sample';
-  d.innerHTML='<span>いま入っているのは、使い方を見せるための<b>架空の例</b>です。</span><button class="small" data-clear="1">例を消して、自分の分を書く</button>';
+  d.innerHTML='<span>いま入っているのは、使い方を見せるための<b>架空の例</b>です。自分の分を足すと、例は自動で消えます。</span><button class="small" data-clear="1">例を消す</button>';
   $(v).querySelector('.guide').after(d);
 }
 document.addEventListener('click',e=>{
   if(!e.target.closest('[data-clear]'))return;
-  S.ex=[{id:1,title:'',scene:'',did:'',change:'',result:'',strength:''}];S.cur=1;S.cos=[];S.ap=[];S.sample=false;save();
+  if(isSC())S.cos=[];if(isSA())S.ap=[];S.sample=false;save();
   exLoad();cmp();apReset();apList();sampleBar('');coSel();showQ();sumT();
   const f=document.querySelector('main section:not([hidden]) input,main section:not([hidden]) textarea');if(f)f.focus();
 });
@@ -551,6 +567,7 @@ document.addEventListener('click',e=>{
 const grow=t=>{if(t.tagName!=='TEXTAREA'||!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 function growAll(){document.querySelectorAll('main textarea').forEach(grow);document.querySelectorAll('main .fx button').forEach(b=>{const t=b.parentNode.previousElementSibling;if(!b.dataset.old)b.hidden=!t.value})}
 document.querySelectorAll('main textarea, main input:not([type]), main input[type=text]').forEach(t=>{
+  if(!t.placeholder)t.placeholder=' ';
   if(t.closest('table')||t.dataset.noclr!==undefined)return;
   if(t.tagName==='INPUT')t.setAttribute('enterkeyhint','next');
   const d=document.createElement('div');d.className='fx';
@@ -619,7 +636,11 @@ function exList(){
 function exLoad(){const e=curEx();if(!e)return;for(const k in F)$(F[k]).value=e[k]||'';exList();draft()}
 function cut(s){return String(s||'').trim().replace(/[。.]$/,'')}
 function draft(){
-  const e=curEx();if(!e){$('draft').textContent='';return}
+  const e0=curEx();if(!e0){$('draft').textContent='';return}
+  const keys=Object.keys(F),done=keys.filter(k=>String(e0[k]||'').trim()).length,empty=done===0;
+  $('exProg').innerHTML=empty?'6つの欄に書くと、右（スマホでは下）に下書きができます。':done===6?'<b>6つの欄がすべて書けました。</b>下書きを見て、言葉を直しましょう。':`6つの欄のうち <b>${done}つ</b> 書けました。あと${6-done}つです。`;
+  $('egNote').hidden=!empty;$('draft').classList.toggle('eg',empty);$('copyDraft').disabled=empty;$('copyDraft').textContent='下書きをコピー';
+  const e=empty?SAMPLE.ex[0]:e0;
   const t=document.querySelector('input[name=dtype]:checked').value;
   let s;
   if(t==='gaku'){
@@ -629,6 +650,7 @@ function draft(){
   }
   $('draft').textContent=s;
   const n=s.replace(/\n/g,'').length;
+  if(empty){$('draftCount').textContent='';$('exHint').textContent='まず「経験の名前」から。アルバイト、ゼミ、サークル、家のことなど、何でもかまいません。';return}
   $('draftCount').innerHTML=`${n}字　<span>${n>400?'<b>400字を超えています。削る所を探しましょう</b>':n<200?'200字に届いていません。場面を具体的に':'ES の300〜400字欄に収まる長さです'}</span>`;
   const hints=[
    [!e.change,'「最初は〜だったが、今は〜」を思い出すと、工夫した点が見つかります。最初の頃の自分と比べてみましょう。'],
@@ -665,7 +687,7 @@ const INDS=[...new Set(QS.filter(q=>q[3]).map(q=>q[3]))];
 $('ind').innerHTML=INDS.map(x=>`<option ${x===S.ind?'selected':''}>${esc(x)}</option>`).join('');
 const okInd=i=>!QS[i][3]||QS[i][3]===S.ind;
 const pool=()=>QS.map((q,i)=>i).filter(i=>okInd(i)&&(S.qc==='すべて'||QS[i][0]===S.qc));
-const coNames=()=>{const L=[...S.qcos];if(!S.sample){S.ap.forEach(a=>L.push(a.co));S.cos.forEach(c=>L.push(c.n))}Object.keys(S.qa).forEach(k=>L.push(k));return [...new Set(L.map(x=>String(x||'').trim()).filter(Boolean))]};
+const coNames=()=>{const L=[...S.qcos];if(!isSA())S.ap.forEach(a=>L.push(a.co));if(!isSC())S.cos.forEach(c=>L.push(c.n));Object.keys(S.qa).forEach(k=>L.push(k));return [...new Set(L.map(x=>String(x||'').trim()).filter(Boolean))]};
 function coSel(){const L=coNames();if(S.qco&&!L.includes(S.qco))S.qco='';$('qCo').innerHTML=`<option value="">共通（どの会社でも使う答え）</option>`+L.map(n=>`<option value="${esc(n)}" ${n===S.qco?'selected':''}>${esc(n)}</option>`).join('')}
 const ansOf=(co,i)=>(S.qa[co]&&S.qa[co][i])||'';
 $('ind').addEventListener('change',ev=>{S.ind=ev.target.value;save();qi=pool()[0];showQ();sumT()});
@@ -748,7 +770,7 @@ document.getElementById('kurabe').addEventListener('click',ev=>{
   if(d.od!==undefined){S.cos.splice(+d.od,1);save();cmp()}
 });
 $('critAdd').addEventListener('click',()=>{S.crit.push({n:'',w:2});S.cos.forEach(c=>c.s.push(3));save();cmp();const ins=$('critTable').querySelectorAll('input');ins[ins.length-1].focus()});
-$('coAdd').addEventListener('click',()=>{S.cos.push({n:'会社'+(S.cos.length+1),s:S.crit.map(()=>3)});save();cmp()});
+$('coAdd').addEventListener('click',()=>{if(isSC())S.cos=[];S.cos.push({n:'会社'+(S.cos.length+1),s:S.crit.map(()=>3)});save();cmp();sampleBar('kurabe')});
 cmp();
 
 /* tracker */
@@ -770,7 +792,7 @@ function apReset(){editId=null;$('apForm').reset();$('apFormTitle').textContent=
 $('apForm').addEventListener('submit',ev=>{ev.preventDefault();
   const v={co:$('apCo').value.trim(),st:+$('apStage').value,date:$('apDate').value,next:$('apNext').value.trim(),memo:$('apMemo').value.trim()};
   if(!v.co)return;
-  if(editId){Object.assign(S.ap.find(a=>a.id===editId),v)}else S.ap.push({id:Date.now(),...v});
+  if(editId){Object.assign(S.ap.find(a=>a.id===editId),v)}else{if(isSA()){S.ap=[];setTimeout(()=>sampleBar('kiroku'),0)}S.ap.push({id:Date.now(),...v})}
   save();apReset();apList();
 });
 $('apCancel').addEventListener('click',apReset);
@@ -955,7 +977,7 @@ $('map').addEventListener('click',e=>{const b=e.target.closest('[data-ind]');if(
 $('det').addEventListener('click',e=>{
   const d=e.target.dataset||{};
   if(d.go){S.ind=d.go;$('ind').value=d.go;S.qc='業界別';save();cat();qi=pool()[0];showQ();go('mensetsu')}
-  if(d.cmp){S.cos.push({n:d.cmp+'の会社',s:S.crit.map(()=>3)});save();cmp();go('kurabe')}
+  if(d.cmp){if(isSC())S.cos=[];S.cos.push({n:d.cmp+'の会社',s:S.crit.map(()=>3)});save();cmp();go('kurabe')}
 });
 map();
 route();
