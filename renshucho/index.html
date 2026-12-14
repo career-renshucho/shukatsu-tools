@@ -160,6 +160,12 @@ main .need.need.need:not(:placeholder-shown){border-color:var(--main)}
 label:has(+ .need)::before{float:right;margin-left:8px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.7}
 label:has(+ .need:placeholder-shown)::before{content:"ここに書く";background:var(--acc);color:var(--bg)}
 label:has(+ .need:not(:placeholder-shown))::before{content:"✓ 書けた";background:transparent;color:var(--main);border:1.5px solid var(--main)}
+.egl{margin-top:4px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,var(--bg));font-size:13.5px;line-height:1.6}
+.egl b{display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;border:1px solid var(--sub);font-size:12px;font-weight:700}
+#exHead{margin:0}#exList:empty{display:none}
+#exList li{border:0;background:color-mix(in srgb,var(--main) 9%,var(--bg));padding:8px 12px}
+#exList li.on{background:color-mix(in srgb,var(--main) 20%,var(--bg))}
+#exList .now{font-size:13px;font-weight:700;color:var(--main)}
 .draft.eg{color:var(--sub)}.egnote{font-size:14px;margin:0 0 8px;padding:8px 10px;border-radius:8px;border:1.5px dashed var(--acc)}
 .fx{display:flex;justify-content:flex-end;gap:8px;margin-top:4px;min-height:0}
 .fx button{min-height:40px;padding:4px 12px;font-size:14px;background:transparent;color:var(--sub);border-color:var(--line)}
@@ -234,21 +240,22 @@ footer p{max-width:1240px;margin:4px auto}
   <p class="lead">欄に書いていくと、下書きができていきます。「大したことはしていない」と感じる経験ほど、具体的に書くと話せます。</p>
   <div class="cols">
     <div class="panel">
-      <div class="row" style="justify-content:space-between"><h3 style="margin:0">書いた経験</h3><button class="small ghost" id="exNew">＋ 新しい経験</button></div>
+      <div class="row" style="justify-content:space-between"><h3 id="exHead">経験を1つ書く</h3><button class="small ghost" id="exNew">＋ 別の経験を足す</button></div>
+      <p class="note" id="exSw" hidden style="margin:8px 0 0">書いた経験の一覧です。「開く」を押すと、その経験に切り替わります（ここは書く欄ではありません）。</p>
       <ul class="list" id="exList" style="margin-top:10px"></ul>
       <p class="prog" id="exProg"></p>
-      <label for="exTitle">経験の名前<small>色のついた欄に書いていきます。うすい字は例なので、消さずにそのまま書き始められます</small></label>
-      <input id="exTitle" class="need" placeholder="例：書店のアルバイト（新刊のPOP）">
-      <label for="exScene">どんな場面だった？<small>いつ・どこで・誰と。数字があれば入れる</small></label>
-      <textarea id="exScene" class="need" placeholder="例：大学1年から週3日、駅前の書店でアルバイト。レジと品出しのほか、新刊のPOPを任されている。"></textarea>
-      <label for="exDid">自分がしたことは？<small>「チームで」ではなく「自分が」したこと</small></label>
-      <textarea id="exDid" class="need" placeholder="例：POPを書き、置く場所を決めている。お客さんが立ち止まる棚を、勤務中に気にして見るようにした。"></textarea>
-      <label for="exChange">最初と比べて、何を変えた・工夫した？<small>「最初は〜だったが、今は〜」と書くと見つかりやすい</small></label>
-      <textarea id="exChange" class="need" placeholder="例：最初は店長に頼まれて字を書くだけだった。今は、立ち止まる人が少ない棚を見つけて、置き場所と言葉を自分で変えている。"></textarea>
-      <label for="exResult">結果・まわりの反応は？<small>小さくてよい。人に言われた一言でも</small></label>
-      <textarea id="exResult" class="need" placeholder="例：担当した文庫の棚で、店長から「最近ここがよく売れる」と言われた。POPの書き方を後輩に教えるようになった。"></textarea>
-      <label for="exStrength">そこから分かる自分の強みは？<small>一言で。例：相手の反応を見て、やり方を変えられる</small></label>
-      <input id="exStrength" class="need" placeholder="例：相手の反応を見て、やり方を変えられる">
+      <label for="exTitle">経験の名前<small>アルバイト、ゼミ、サークルなど。あとで見分けるための名前です</small><small class="egl"><b>例</b>書店のアルバイト（新刊のPOP）</small></label>
+      <input id="exTitle" class="need" placeholder="ここに書く">
+      <label for="exScene">どんな場面だった？<small>いつ・どこで・誰と。数字があれば入れる</small><small class="egl"><b>例</b>大学1年から週3日、駅前の書店でアルバイト。レジと品出しのほか、新刊のPOPを任されている。</small></label>
+      <textarea id="exScene" class="need" placeholder="ここに書く"></textarea>
+      <label for="exDid">自分がしたことは？<small>「チームで」ではなく「自分が」したこと</small><small class="egl"><b>例</b>POPを書き、置く場所を決めている。お客さんが立ち止まる棚を、勤務中に気にして見るようにした。</small></label>
+      <textarea id="exDid" class="need" placeholder="ここに書く"></textarea>
+      <label for="exChange">最初と比べて、何を変えた・工夫した？<small>「最初は〜だったが、今は〜」と書くと見つかりやすい</small><small class="egl"><b>例</b>最初は店長に頼まれて字を書くだけだった。今は、立ち止まる人が少ない棚を見つけて、置き場所と言葉を自分で変えている。</small></label>
+      <textarea id="exChange" class="need" placeholder="ここに書く"></textarea>
+      <label for="exResult">結果・まわりの反応は？<small>小さくてよい。人に言われた一言でも</small><small class="egl"><b>例</b>担当した文庫の棚で、店長から「最近ここがよく売れる」と言われた。POPの書き方を後輩に教えるようになった。</small></label>
+      <textarea id="exResult" class="need" placeholder="ここに書く"></textarea>
+      <label for="exStrength">そこから分かる自分の強みは？<small>一言で。「〇〇できる」の形にすると言いやすい</small><small class="egl"><b>例</b>相手の反応を見て、やり方を変えられる</small></label>
+      <input id="exStrength" class="need" placeholder="ここに書く">
       <a class="jump" href="#draftTop" data-jump="draftTop">できた下書きを見る ↓</a>
       <div class="row" style="margin-top:12px"><button class="ghost small" id="exDel">この経験を消す</button></div>
     </div>
@@ -407,7 +414,7 @@ footer p{max-width:1240px;margin:4px auto}
 </section>
 
 <footer>
-  <p>欄のうすい字と、会社くらべ・応募の記録に最初から入っている内容は、使い方を見せるための架空の例です。自分の分を書くと、例は自動で消えます。</p>
+  <p>欄の上の「例」と、会社くらべ・応募の記録に最初から入っている内容は、使い方を見せるための架空の例です。自分の分を書くと、例は自動で消えます。</p>
   <p>書いた内容はこの端末のこのブラウザの中にだけ保存され、ほかの人には見えません。ほかの端末には引き継がれないので、大事な下書きはコピーして手元にも残してください。</p>
 </footer>
 
@@ -491,7 +498,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.ex)S=JSON.parse(JSON.stringify(SAMPLE));
 const BLANK=()=>({id:1,title:'',scene:'',did:'',change:'',result:'',strength:''});
-if(JSON.stringify(S.ex)===JSON.stringify(SAMPLE.ex)){S.ex=[BLANK()];S.cur=1}
+S.ex.forEach(e=>{if(e.id===1)for(const k of ['title','scene','did','change','result','strength'])if(e[k]&&e[k]===SAMPLE.ex[0][k])e[k]=''});
 const isSC=()=>S.cos.length>0&&S.cos.map(c=>c.n).join('|')===SAMPLE.cos.map(c=>c.n).join('|');
 const isSA=()=>S.ap.length>0&&S.ap.map(a=>a.id+a.co).join('|')===SAMPLE.ap.map(a=>a.id+a.co).join('|');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -631,14 +638,15 @@ addEventListener('hashchange',route);
 const F={title:'exTitle',scene:'exScene',did:'exDid',change:'exChange',result:'exResult',strength:'exStrength'};
 const curEx=()=>S.ex.find(e=>e.id===S.cur)||S.ex[0];
 function exList(){
-  $('exList').innerHTML=S.ex.map(e=>`<li class="${e.id===S.cur?'on':''}"><span>${esc(e.title||'（名前なし）')}</span><button class="small ghost" data-ex="${e.id}">${e.id===S.cur?'編集中':'開く'}</button></li>`).join('');
+  const many=S.ex.length>1;$('exSw').hidden=!many;$('exHead').textContent=many?'書いた経験（'+S.ex.length+'件）':'経験を1つ書く';
+  $('exList').innerHTML=many?S.ex.map((e,i)=>`<li class="${e.id===S.cur?'on':''}"><span>${esc(e.title||(i+1)+'つ目の経験（名前はまだ）')}</span>${e.id===S.cur?'<span class="now">いま書いている経験</span>':`<button class="small ghost" data-ex="${e.id}">開く</button>`}</li>`).join(''):'';
 }
 function exLoad(){const e=curEx();if(!e)return;for(const k in F)$(F[k]).value=e[k]||'';exList();draft()}
 function cut(s){return String(s||'').trim().replace(/[。.]$/,'')}
 function draft(){
   const e0=curEx();if(!e0){$('draft').textContent='';return}
   const keys=Object.keys(F),done=keys.filter(k=>String(e0[k]||'').trim()).length,empty=done===0;
-  $('exProg').innerHTML=empty?'6つの欄に書くと、右（スマホでは下）に下書きができます。':done===6?'<b>6つの欄がすべて書けました。</b>下書きを見て、言葉を直しましょう。':`6つの欄のうち <b>${done}つ</b> 書けました。あと${6-done}つです。`;
+  $('exProg').innerHTML=empty?'色のついた6つの欄に書くと、右（スマホでは下）に下書きができます。灰色の「例」は見本で、消す必要はありません。':done===6?'<b>6つの欄がすべて書けました。</b>下書きを見て、言葉を直しましょう。':`6つの欄のうち <b>${done}つ</b> 書けました。あと${6-done}つです。`;
   $('egNote').hidden=!empty;$('draft').classList.toggle('eg',empty);$('copyDraft').disabled=empty;$('copyDraft').textContent='下書きをコピー';
   const e=empty?SAMPLE.ex[0]:e0;
   const t=document.querySelector('input[name=dtype]:checked').value;
