@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .goal{background:var(--g);color:var(--on);padding:24px;margin:16px 0}.goal b{display:block;font-size:13px;opacity:.85;margin-bottom:8px}.goal p{font-size:18px;font-weight:700;line-height:1.7;margin:0}
 .go{background:var(--g);color:var(--on);border:0;padding:16px 24px;width:100%;transition:transform .15s;text-align:center}.go:active{transform:scale(.97)}
 .plain{background:none;border:1px solid var(--line);padding:16px 24px;width:100%;transition:transform .15s}.plain:active{transform:scale(.97)}
-.carw{margin:16px 0 8px}
+.shl{display:grid;gap:8px;margin-bottom:16px}.shl .plain{display:block;padding:12px 16px;text-align:center;color:var(--ink);text-decoration:none}.md{overflow:auto}.carw{margin:16px 0 8px}
 .car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0}.car::-webkit-scrollbar{display:none}
 .cc{flex:0 0 86%;scroll-snap-align:center;background:var(--soft);padding:24px 16px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .cc svg{width:72px;height:88px;display:block}.cc .hdx{display:flex;justify-content:space-between;align-items:flex-start}
@@ -281,9 +281,12 @@ async function pick(j,run){
 function showLog(){modal('会話のログ',LOG.length?`<div class="lg">${LOG.map(l=>`<p><b>${l[0]}${l[2]?'　'+l[2]:''}</b>${l[1]}</p>`).join('')}</div>`:'<p>まだ会話がありません。</p>',[['閉じる','go']])}
 const TY={g:['じっくり受け止める聴き方','相手の言葉を受け止めてから、先へ進んでいました。'],q:['先に状況を知ろうとする聴き方','情報を集める質問が多めでした。質問の前に、相手の言葉を一度受け止めると、話が深まりやすくなります。'],a:['助けたくて、先に答える聴き方','助言や励ましが多めでした。親切な応え方ですが、相手がまだ話している途中のことがあります。'],x:['いくつかを混ぜた聴き方','受け止める応答と、ほかの応答がまざっていました。どの場面で話が止まったか、下のふり返りで見てみてください。']};
 function typ(){const n=v=>S.ps.filter(o=>o[1]===v).length,h=S.ps.length/2;return n(2)>h?'g':n(1)>h?'q':n(0)>h?'a':'x'}
-async function share(k,lv,mx,t){const u='https://career-renshucho.github.io/shukatsu-tools/soudan-roleplay/',x=`相談ロープレで、${C[k].n}（${C[k].g}）の相談を聴きました。\n結末 ${lv} / ${mx}\n今回は「${TY[t][0]}」でした。\n#相談ロープレ\n`;
- if(navigator.share){try{await navigator.share({text:x,url:u})}catch(e){}return}
- try{await navigator.clipboard.writeText(x+u);toast('結果の文をコピーしました')}catch(e){modal('結果の文','<p style="white-space:pre-wrap;user-select:all;overflow-wrap:anywhere">'+x+u+'</p>',[['閉じる','go']])}}
+async function copyTx(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function share(k,lv,mx,t){const u='https://career-renshucho.github.io/shukatsu-tools/soudan-roleplay/',x=`相談ロープレで、${C[k].n}（${C[k].g}）の相談を聴きました。\n結末 ${lv} / ${mx}\n今回は「${TY[t][0]}」でした。\n#相談ロープレ`,E=encodeURIComponent,full=x+'\n'+u;
+ modal('結果を共有する',`<p id="shtx" style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:16px;font-size:14px;user-select:text;-webkit-user-select:text">${full}</p><div class="shl"><a class="plain" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${E(x+'\n')}&url=${E(u)}">Xに投稿する</a><a class="plain" target="_blank" rel="noopener" href="https://line.me/R/share?text=${E(full)}">LINEで送る</a><button class="plain" id="shc">文をコピーする</button>${navigator.share?'<button class="plain" id="sho">ほかのアプリで共有する</button>':''}</div>`,[['閉じる','go']]);
+ $('shc').onclick=async()=>{$('shc').textContent=await copyTx(full)?'コピーしました':'コピーできませんでした。上の文を長押ししてください'};
+ if($('sho'))$('sho').onclick=async()=>{try{await navigator.share({text:x,url:u})}catch(e){if(e.name!=='AbortError')$('sho').textContent='このブラウザでは使えません。コピーをお使いください'}}}
 function end(){const ty=typ();
  const c=S.c,mx=c.L.length,lv=c.E.filter(x=>S.sc>=x).length;if(lv>=3)S.dp=3;hud();crumb(c.n,'結果');
  const seen=BEST[S.k]||(BEST[S.k]=[]),first=!seen.includes(lv);if(first){seen.push(lv);save()}
@@ -293,7 +296,7 @@ function end(){const ty=typ();
  <ul class="lad">${c.L.map((x,i)=>`<li class="${i<lv?'on':'hid'}"><span></span><div><b>${nm[i]}</b><p>${x}</p></div></li>`).join('')}</ul>
  ${lv<mx?'<button class="plain" id="sh">聴けなかった所を見る</button>':''}
  <div class="goal" style="margin:24px 0 8px"><b>今回の聴き方</b><p>${TY[ty][0]}</p><span style="display:block;font-size:14px;margin-top:8px">${TY[ty][1]}</span></div>
- <button class="plain" id="shr">結果を共有する</button><p class="note" style="margin-top:8px">今回選んだ応答の数で分けたもので、性格や適性の診断ではありません。</p>
+ <button class="go" id="shr">結果を共有する</button><p class="note" style="margin-top:8px">今回選んだ応答の数で分けたもので、性格や適性の診断ではありません。</p>
  <h2>あなたの応答</h2><p class="note">押すと、話が深まりやすい応答の例が開きます。</p>
  ${S.rp!==undefined?`<details class="acc"><summary><span>${RP[S.rp][0]}<small><em>分かれ道｜${RP[S.rp][2]}</em></small></span></summary><div><b>話が止まりかけたときの、立て直しの例</b>${RP[0][0]}<b style="margin-top:8px">${RP[0][2]}。自分の関わり方を認めて、話の主導権を相談者に戻す応答です</b></div></details>`:''}${S.ev&&S.ev.j!==undefined?`<details class="acc"><summary><span>${S.ev.e.o[S.ev.j][0]}<small><em>予想外のできごと｜${S.ev.e.o[S.ev.j][2]}</em></small></span></summary><div><b>相談者のことば</b>${S.ev.e.l}<b style="margin-top:8px">受け止める応答の例</b>${S.ev.e.o[0][0]}<b style="margin-top:8px">${S.ev.e.o[0][2]}</b></div></details>`:''}${S.ps.map((o,i)=>{return `<details class="acc"><summary><span>${o[0]}<small><em>${o[2]}</em>　${lab(o[1])}</small></span></summary><div><b>${o[1]===2?'この応答が、深まりやすい例でした':'深まりやすい応答の例'}</b>${o.ex[0]}<b style="margin-top:8px">${o.ex[2]}</b>${o[1]===1?'<b style="margin-top:8px">あなたの応答は、方向が悪いわけではありません。ただ、この段階では少し早く、本人の気持ちが置き去りになりやすい応答です</b>':''}</div></details>`}).join('')}
  <div class="row" style="margin-top:24px"><button class="go" id="re">もう一度、別の応答で</button><button class="plain" id="hm">別の相談者へ</button></div>
