@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あなたが上司なら｜6週間の物語</title>
+<meta name="description" content="3人のチームの上司になり、毎週ひと言を選ぶ無料のゲーム。前の週の言葉が、あとの週に響きます。結末は3つ。登録なし。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="キャリアの練習帳">
+<meta property="og:title" content="あなたが上司なら｜6週間の物語">
+<meta property="og:description" content="3人のチームの上司になり、毎週ひと言を選ぶ無料のゲーム。前の週の言葉が、あとの週に響きます。結末は3つ。登録なし。">
+<meta property="og:url" content="https://career-renshucho.github.io/shukatsu-tools/anata-ga-joushi/">
+<meta property="og:image" content="https://career-renshucho.github.io/shukatsu-tools/anata-ga-joushi/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://career-renshucho.github.io/shukatsu-tools/anata-ga-joushi/thumb.png">
+<style>
+:root{--bg:#fff;--ink:#1F2A2E;--sub:#4A555C;--line:#D5DADD;--soft:#EEF0F1;--g:#1B3F35;--gs:#DDEBE4;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#14191B;--ink:#E8ECEC;--sub:#A9B3B8;--line:#333D42;--soft:#1F2629;--g:#8FC7B1;--gs:#1E332C;--on:#10201A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans",Meiryo,sans-serif;line-height:1.8;font-size:16px}
+main{max-width:560px;margin:0 auto;padding:0 16px 48px}
+h1,h2{text-wrap:balance}h1{font-size:24px;line-height:1.4;margin:24px 0 8px}h2{font-size:20px;line-height:1.5;margin:24px 0 8px}
+p{margin:0 0 16px}.note{color:var(--sub);font-size:13px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.top{position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line);padding-bottom:12px}
+.bar{display:flex;align-items:center;gap:8px;height:56px}
+.ib{width:48px;height:48px;border:0;background:none;padding:12px;flex:0 0 48px}.ib svg{width:24px;height:24px;display:block}
+.crumb{flex:1;min-width:0;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumb em{font-style:normal;color:var(--ink);font-weight:700}.crumb em::before{content:"＞";color:var(--sub);font-weight:400;margin:0 8px}
+.gz{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:13px;color:var(--sub)}.gz.off{display:none}
+.gz i{display:block;height:8px;background:var(--soft);margin-top:4px}.gz i u{display:block;height:8px;width:0;background:var(--g);transition:width .7s cubic-bezier(.34,1.4,.64,1)}
+.dp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}.dp span{height:8px;background:var(--soft);transition:background .5s}.dp span.on{background:var(--g)}
+.ov{position:fixed;inset:0;background:#0008;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:9}.ov.open{opacity:1;visibility:visible}
+.dr{position:fixed;top:0;bottom:0;left:0;width:min(320px,88vw);background:var(--bg);transform:translateX(-104%);transition:transform .4s cubic-bezier(.22,1,.36,1),visibility .4s;z-index:10;padding:16px;overflow:auto;visibility:hidden}.dr.open{transform:none;visibility:visible}
+.dr h3{font-size:13px;color:var(--sub);font-weight:400;margin:24px 8px 8px}.dr h3:first-of-type{margin-top:8px}
+.dr .ln{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:16px 8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;transition:background .2s,padding-left .2s}.dr button.ln:hover{background:var(--soft);padding-left:16px}
+.x{position:absolute;top:4px;right:4px}
+.bdg{font-size:12px;padding:0 8px;background:var(--soft);color:var(--sub);white-space:nowrap;line-height:24px}.bdg.ok{background:var(--g);color:var(--on)}
+.tg{flex:0 0 48px;height:28px;border-radius:14px;background:var(--sub);position:relative;transition:background .25s}.tg::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);transition:transform .3s cubic-bezier(.34,1.4,.64,1)}[aria-checked=true] .tg{background:var(--g)}[aria-checked=true] .tg::after{transform:translateX(20px)}
+.md{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:20;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;padding:16px}.md.open{opacity:1;visibility:visible}.md>div{background:var(--bg);padding:24px;max-width:480px;width:100%;transform:scale(.9);transition:transform .45s cubic-bezier(.34,1.4,.64,1)}.md.open>div{transform:none}.md h3{margin:0 0 8px;font-size:20px;line-height:1.5}.md ol{padding-left:24px;margin:0 0 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.toast{position:fixed;left:50%;bottom:184px;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--g);color:var(--on);padding:16px 24px;z-index:8;transition:transform .5s cubic-bezier(.34,1.4,.64,1),opacity .3s;font-weight:700;max-width:88vw;text-align:center}.toast.show{transform:translate(-50%,0);opacity:1}
+.goal{background:var(--g);color:var(--on);padding:24px;margin:16px 0}.goal b{display:block;font-size:13px;opacity:.85;margin-bottom:8px}.goal p{font-size:18px;font-weight:700;line-height:1.7;margin:0}
+.go{background:var(--g);color:var(--on);border:0;padding:16px 24px;width:100%;transition:transform .15s;text-align:center}.go:active{transform:scale(.97)}
+.plain{background:none;border:1px solid var(--line);padding:16px 24px;width:100%;transition:transform .15s}.plain:active{transform:scale(.97)}
+.carw{margin:16px 0 8px}
+.car{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0}.car::-webkit-scrollbar{display:none}
+.cc{flex:0 0 86%;scroll-snap-align:center;background:var(--soft);padding:24px 16px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cc svg{width:72px;height:88px;display:block}.cc .hdx{display:flex;justify-content:space-between;align-items:flex-start}
+.cc b{font-size:18px}.cc small{color:var(--sub);font-size:13px;display:block}.cc q{quotes:"「" "」";font-weight:700;line-height:1.6;flex:1}
+.cb{border:1px solid var(--line);background:var(--bg);padding:0;display:grid;place-items:center}.cb svg{width:16px;height:16px}
+.pips{display:flex;gap:8px;justify-content:center;align-items:center;margin:0 0 16px}.pips .cb{width:48px;height:48px}.pips span{display:flex;gap:8px;margin:0 16px}.pips i{display:block;height:8px;width:8px;height:8px;background:var(--line);transition:background .3s,width .3s}.pips i.on{background:var(--g);width:24px}
+.stage{position:relative;height:min(660px,calc(100vh - 136px));min-height:500px;margin:0 -16px;overflow:hidden;background:var(--soft)}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.spr{position:absolute;left:50%;bottom:128px;width:min(260px,64%);transform:translateX(-50%);transition:transform .5s cubic-bezier(.34,1.4,.64,1),opacity .6s;opacity:0}.spr.in{opacity:1}.spr svg{width:100%;display:block}.spr.hop{transform:translateX(-50%) translateY(-14px)}.spr.sink{transform:translateX(-50%) translateY(10px)}
+.box{position:absolute;left:8px;right:8px;bottom:8px;min-height:144px;background:var(--bg);border:2px solid var(--ink);padding:20px 16px 24px;cursor:pointer;text-align:left;z-index:3}
+.box b{position:absolute;top:-16px;left:12px;background:var(--ink);color:var(--bg);font-size:13px;padding:0 12px;line-height:28px}.box.bme{border-color:var(--g);background:var(--gs)}.box.bme b{background:var(--g);color:var(--on)}
+.box p{margin:0;min-height:58px}.box small{display:block;font-size:12px;color:var(--g);font-weight:700;margin-top:4px}
+.nx{position:absolute;right:12px;bottom:4px;font-size:12px;color:var(--sub);animation:bob 1s infinite;visibility:hidden}.nx.on{visibility:visible}@keyframes bob{50%{transform:translateY(4px)}}
+.ch{position:absolute;left:16px;right:16px;top:16px;display:grid;gap:8px;z-index:2}.ch>span{font-size:12px;background:var(--ink);color:var(--bg);padding:0 12px;line-height:24px;justify-self:start}
+.ch button{background:var(--bg);border:2px solid var(--ink);padding:12px 16px;text-align:left;line-height:1.6;animation:in .4s backwards;transition:transform .15s,background .2s,color .2s,border-color .2s}.ch button:nth-of-type(2){animation-delay:.1s}.ch button:nth-of-type(3){animation-delay:.2s}@media(hover:hover) and (pointer:fine){.ch button:hover{background:var(--g);color:var(--on);border-color:var(--g)}}.ch button:active{background:var(--g);color:var(--on);border-color:var(--g)}.ch button:active{transform:scale(.97)}
+.pop{position:absolute;left:50%;top:44%;transform:translate(-50%,0);font-weight:700;font-size:18px;color:var(--g);opacity:0;pointer-events:none;background:var(--bg);padding:4px 16px;white-space:nowrap;z-index:2}.pop.dn{color:var(--sub)}.pop.go2{animation:rise 1.5s ease-out}@keyframes rise{0%{opacity:0;transform:translate(-50%,16px)}20%,70%{opacity:1}100%{opacity:0;transform:translate(-50%,-48px)}}
+.card{position:absolute;inset:0;background:var(--g);color:var(--on);display:grid;place-items:center;text-align:center;font-size:22px;font-weight:700;z-index:5;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;line-height:1.6}.card.on{opacity:1;visibility:visible}.card small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.lg p{margin:0 0 12px;font-size:14px;line-height:1.7}.lg b{display:block;font-size:12px;color:var(--sub);font-weight:400}.lg{max-height:50vh;overflow:auto;margin-bottom:16px}
+.chat{display:grid;gap:16px;margin:24px 0}
+.bub{max-width:86%;padding:16px;animation:in .45s cubic-bezier(.22,1,.36,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.bub b{display:block;font-size:12px;color:var(--sub);font-weight:400;margin-bottom:4px}
+.cl{background:var(--soft);justify-self:start}.me{background:var(--g);color:var(--on);justify-self:end}.me b{color:var(--on);opacity:.8}
+.tag{justify-self:end;font-size:13px;color:var(--sub);max-width:86%;text-align:right;animation:in .45s}.tag em{font-style:normal;font-weight:700;color:var(--g)}
+.dots{display:inline-flex;gap:4px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--sub);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.opts{display:grid;gap:8px;margin:16px 0;animation:in .45s}.opts>b{font-size:13px;color:var(--sub);font-weight:400}
+.opts button.o{text-align:left;background:var(--bg);border:2px solid var(--line);padding:16px;line-height:1.6;transition:transform .15s,border-color .2s}.opts button.o:hover{border-color:var(--g)}.opts button.o:active{transform:scale(.97)}
+.lad{list-style:none;padding:0;margin:16px 0}.lad li{display:grid;grid-template-columns:24px 1fr;gap:16px;padding:16px;margin-top:8px;background:var(--soft);color:var(--sub);animation:in .5s backwards}.lad li:nth-child(2){animation-delay:.25s}.lad li:nth-child(3){animation-delay:.5s}.lad li:nth-child(4){animation-delay:.75s}
+.lad li span{width:24px;height:24px;border:2px solid var(--sub);margin-top:4px}.lad li b{display:block;font-size:13px;font-weight:400}
+.lad li.on{background:var(--gs);color:var(--ink)}.lad li.on span{background:var(--g);border-color:var(--g)}
+.lad li.hid p{filter:blur(6px);user-select:none}.lad p{margin:0;font-weight:700;transition:filter .5s}
+.acc{border-top:1px solid var(--line)}.acc:last-of-type{border-bottom:1px solid var(--line)}.acc summary{list-style:none;cursor:pointer;padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .3s;margin:0 8px 4px}.acc[open] summary::after{transform:rotate(225deg)}
+.acc summary small{display:block;font-size:13px;color:var(--sub)}.acc summary em{font-style:normal;font-weight:700;color:var(--g)}.acc div{background:var(--gs);padding:16px;margin-bottom:16px;font-size:14px}.acc div b{display:block;font-size:13px;color:var(--sub);font-weight:400}
+
+.gz3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:12px;color:var(--sub)}.gz3.off{display:none}.gz3 b{float:right;color:var(--ink)}
+.gz3 i{display:block;height:8px;background:var(--soft);margin-top:4px;clear:both}.gz3 i u{display:block;height:8px;background:var(--g);transition:width .8s cubic-bezier(.34,1.4,.64,1),background .3s}.gz3 .low u{background:var(--sub)}
+.spr.dim{opacity:.25}.pop{top:38%}
+.shl{display:grid;gap:8px;margin-bottom:16px}.shl .plain{display:block;padding:12px 16px;text-align:center;color:var(--ink);text-decoration:none}.md{overflow:auto}.wk{display:flex;gap:4px;margin:8px 0 0}.wk i{flex:1;height:4px;background:var(--soft)}.wk i.on{background:var(--g)}.wk.off{display:none}
+.mem{display:grid;gap:8px;margin:16px 0}.mem div{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;background:var(--soft);padding:16px}.mem svg{width:72px;display:block}.mem b{display:block}.mem small{color:var(--sub);font-size:13px}
+.fin{display:grid;gap:8px;margin:16px 0}.fin div{font-size:14px}.fin i{display:block;height:16px;background:var(--soft);margin-top:4px}.fin i u{display:block;height:16px;background:var(--g)}.fin .low u{background:var(--sub)}.fin b{float:right}
+</style>
+<div class="top"><div class="bar"><button class="ib" id="hb" aria-label="メニューを開く" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><span class="crumb" id="crumb">あなたが上司なら</span><button class="ib" id="lg" aria-label="会話のログを見る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h14v11H9l-4 4z"/></svg></button></div>
+<div class="gz3 off" id="gz"><div id="g_d">Dさん<b></b><i><u></u></i></div><div id="g_e">Eさん<b></b><i><u></u></i></div><div id="g_f">Fさん<b></b><i><u></u></i></div></div><div class="wk off" id="wk"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="ov" id="ov"></div>
+<nav class="dr" id="dr" aria-label="メニュー"><button class="ib x" id="dx" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<h3>メンバーのやる気</h3><div id="drc"></div>
+<h3>設定</h3><button class="ln" role="switch" aria-checked="true" id="s_th">やる気の変化を、その場で表示する<span class="tg"></span></button>
+<h3>そのほか</h3><button class="ln" id="m_how">遊び方を見る</button><button class="ln" id="m_re">最初からやり直す</button></nav>
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="md_t"><div><h3 id="md_t"></h3><div id="md_b"></div><div class="row" id="md_f"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<section id="view"></section>
+</main>
+<script>
+const M={d:{n:'Dさん',g:'5年目。チームのエース',h:'h'},e:{n:'Eさん',g:'2年目。慎重で、自信がない',h:'i'},f:{n:'Fさん',g:'8年目。公平さを大事にする',h:'j'}};
+const W=[
+{t:'第1週　プロジェクトが始まる',who:'d',th:'自己決定理論（デシとライアン）',key:'任せると、自分の仕事になる',
+ pre:g=>[['','新しいプロジェクトが始まりました。6週間後に、役員への発表があります。'],['','あなたは、中心になる仕事をDさんに頼むことにしました。'],['d','はい、やります。どう進めましょうか。','n']],
+ o:[{x:'「目的と期限は、これ。進め方は任せるよ」',best:1,f:g=>{g.fl.trust=1;return{d:2}},r:[['d','分かりました。自分なりに、組み立ててみます。','g']]},
+    {x:'「この手順書どおりに。進み具合は、毎日報告してね」',c:'k',f:g=>{g.fl.micro=1;return{d:-1}},r:[['d','…毎日、ですか。分かりました。','d']]},
+    {x:'「成功したら、特別手当を出すよ」',c:'s',f:g=>({d:0}),r:[['d','ありがとうございます。それで、進め方はどうしましょうか。','n']]}]},
+{t:'第2週　「無理です」',who:'e',th:'期待理論（ヴルーム）、自己効力感（バンデューラ）',key:'ごほうびや励ましとあわせて、「できそう」という見通しを作る',
+ pre:g=>[['','第2週。Eさんに、初めて大きな担当を任せました。'],['e','すみません…。私には、まだ無理だと思います。','d']],
+ o:[{x:'「小さく分けてみよう。最初の一歩だけ、一緒に決めようか」',best:1,f:g=>{g.fl.step=1;return{e:2}},r:[['e','それなら…最初の調査だけ、やってみます。','g']]},
+    {x:'「大丈夫、Eさんならできるよ」',c:'s',f:g=>({e:1}),r:[['e','ありがとうございます…。頑張ります。','n']]},
+    {x:'「じゃあ、これはDさんに頼むよ」',c:'k',f:g=>{g.fl.took=1;return g.fl.micro?{e:-1,d:-1}:{e:-1}},r:g=>[['e','…はい。すみません。','d'],g.fl.micro?['d','また、仕事が増えるんですね。','d']:['d','分かりました。引き受けます。','n']]}]},
+{t:'第3週　「いつもDさんばかり」',who:'f',th:'公平理論（アダムス）、手続き的公正',key:'不公平感には、理由の説明と、本人の希望を聞くことで応える',
+ pf:g=>g.fl.took?{f:-1}:null,
+ pre:g=>[['','第3週。Fさんが、話があると言ってきました。'],['f',g.fl.took?'Eさんの仕事まで、Dさんに回したそうですね。良い仕事は、いつもDさんです。':'良い仕事は、いつもDさんに回っている気がします。私も同じくらい、やってきたつもりです。','d']],
+ o:[{x:'「割り振りの理由を話すね。Fさんがやりたい仕事も、聞かせて」',best:1,f:g=>{g.fl.fair=1;return{f:2}},r:[['f','…理由は、分かりました。実は、発表の資料づくりを、やってみたいんです。','g']]},
+    {x:'「人とくらべても、仕方ないよ」',c:'k',f:g=>({f:-1}),r:[['f','…そうですか。分かりました。','d']]},
+    {x:'「まあまあ。今度、食事でも行こうか」',c:'s',f:g=>({f:0}),r:[['f','食事は、ありがたいですが…。','n']]}]},
+{t:'第4週　遅れが見つかる',who:'d',th:'X理論・Y理論（マクレガー）',key:'相手を「管理する対象」と見るか、「自分で動ける人」と見るか。その前提が、関わり方に出る',
+ pre:g=>[['','第4週。中間の確認で、予定より1週間の遅れが見つかりました。'],g.fl.trust?['d','原因は、だいたい分かっています。立て直しの案を、二つ考えてきました。','n']:g.fl.micro?['d','指示された手順どおりに、進めていました。どうすればいいでしょうか。','d']:['d','すみません。少し、見通しが甘かったです。','n']],
+ o:[{x:g=>g.fl.trust?'「その二つの案をもとに、みんなで次の手を決めよう」':'「みんなで集まろう。原因と次の手を、一緒に考えたい」',best:1,f:g=>({d:1,e:g.fl.step?2:1,f:1}),r:g=>[['e',g.fl.step?'あの、調査の部分なら、私が前倒しできます。':'…私も、できることをやります。','g']]},
+    {x:'「あとは私がやるから、大丈夫」',c:'k',f:g=>({d:-1,e:-1,f:-1}),r:[['f','…では、私たちは何をすれば。','d']]},
+    {x:'「その前に、なぜ遅れたのか、一人ずつ説明してもらうよ」',c:'k',f:g=>({d:-1,e:-1}),r:g=>g.fl.took?[['d','…申し訳ありません。','d']]:[['e','申し訳ありません…。','d']]}]},
+{t:'第5週　報い方を決める',who:'f',th:'二要因理論（ハーズバーグ）',key:'不満を消すことと、やる気を出すことは別',
+ pre:g=>[['','第5週。遅れは、なんとか取り戻しました。会社から、チームへの報奨の予算が出ます。'],['','使い方は、あなたに任されています。']],
+ o:[{x:'「手当を出すよ。それと、一人ひとりの良かった点も伝えたい」',best:1,f:g=>({d:1,e:1,f:1}),r:g=>[['f',g.fl.fair?'資料の構成を、見ていてくれたんですね。うれしいです。':'…私の仕事も、見ていてくれたんですね。うれしいです。','g']]},
+    {x:'「全員、同じ額の手当にしよう」',c:'s',f:g=>g.fl.fair?{d:0,e:0,f:0}:{d:0,e:0,f:-1},r:g=>[['f',g.fl.fair?'ありがとうございます。助かります。':'…結局、全員同じなんですね。',g.fl.fair?'n':'d']]},
+    {x:'「いちばん成果を出した人を、一人だけ表彰しよう」',c:'s',f:g=>({d:1,e:-1,f:-1}),r:[['f','…そうですか。おめでとうございます、Dさん。','d']]}]},
+{t:'第6週　発表の前夜',who:'e',th:'職務特性モデル（ハックマンとオルダム）',key:'仕事の全体が見え、裁量と手ごたえがあると、やりがいが支えられる',
+ pre:g=>(g.hi=(g.m.d+g.m.e+g.m.f)/3>=6)?[['','第6週。発表の前の夜です。'],['e','あの…発表の最後に、現場の声を入れる案を、三人で考えました。','g']]:[['','第6週。発表の前の夜です。資料はできましたが、誰も何も言い出しません。'],['e','…このままで、いいと思います。','n']],
+ o:[{x:g=>g.hi?'「その案、入れよう。発表も、三人に任せるよ」':'「遠慮しなくていいよ。気になる所を聞かせて。発表も任せたい」',best:1,f:g=>({d:1,e:1,f:1}),r:g=>[['e',g.hi?'はい。最後まで、やってみます。':'…では、一つだけ。現場の声を、入れてみたいです。','g']]},
+    {x:g=>g.hi?'「いい案だね。発表は、私がやるよ」':'「ほかに意見はあるかな。発表は、私がやるね」',c:'k',f:g=>({d:0,e:0,f:0}),r:g=>[['e',g.hi?'分かりました。よろしくお願いします。':'…特には。よろしくお願いします。','n']]},
+    {x:g=>g.hi?'「時間がない。元の案のままで行こう」':'「じゃあ、このままで行こう」',c:'k',f:g=>({d:-1,e:-1,f:-1}),r:[['e','…はい。','d']]}]}];
+const $=id=>document.getElementById(id),V=$('view'),wait=ms=>new Promise(r=>setTimeout(r,ms)),KS=['d','e','f'];
+const HAIR={h:'M48 84q0 -56 52 -56t52 56q-8 -30 -52 -30t-52 30z',i:'M46 92q-4 -66 54 -66t54 66q-10 -44 -30 -44q-10 16 -48 16q-22 0 -30 28z',j:'M44 132q-8 -108 56 -108t56 108q-6 -72 -56 -72t-56 72z'};
+const spr=(k,e)=>{const y=e==='d'?4:0,m=e==='g'?'M82 106q18 16 36 0':e==='d'?'M84 114q16 -10 32 0':'M84 110h32',br=e==='d'?'M72 66l18 4M128 66l-18 4':e==='g'?'M72 64q9 -5 18 0M110 64q9 -5 18 0':'M72 66h18M110 66h18';
+ return `<svg viewBox="0 0 200 260" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 260q0 -84 80 -84t80 84z" fill="var(--sub)" stroke="none"/><path d="M84 150v30q16 12 32 0v-30" fill="var(--bg)"/><circle cx="100" cy="88" r="54" fill="var(--bg)"/><path d="${HAIR[M[k].h]}" fill="var(--ink)"/><circle cx="82" cy="${84+y}" r="3" fill="var(--ink)"/><circle cx="118" cy="${84+y}" r="3" fill="var(--ink)"/><path d="${br}" stroke-width="3"/><path d="${m}"/></svg>`};
+let G=null,RUN=0,TAP=null,TYPING=false,LOG=[],SHOW=true,ENDS=[];
+try{ENDS=JSON.parse(localStorage.getItem('boss_ends')||'[]')}catch(e){}
+let TT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(TT);TT=setTimeout(()=>e.classList.remove('show'),1800)}
+function modal(t,b,btns){$('md_t').textContent=t;$('md_b').innerHTML=b;$('md_f').innerHTML='';btns.forEach(([l,c,f])=>{const x=document.createElement('button');x.className=c;x.textContent=l;x.onclick=()=>{$('md').classList.remove('open');f&&f()};$('md_f').appendChild(x)});$('md').classList.add('open');$('md_f').firstChild.focus()}
+const how=()=>modal('遊び方','<ol><li>あなたは、3人のチームの上司です。6週間後に、役員への発表があります。</li><li>毎週、出来事が一つ起きます。下の枠をタップすると、話が進みます。</li><li>3つの言葉から1つを選ぶと、メンバーのやる気が動きます。</li><li>前の週に選んだことが、あとの週の場面に響きます。結末は3つです。</li></ol><p class="note">人物と場面は架空です。やる気の動きは、動機づけの理論が予想する方向を、筆者が数字にしたものです。</p>',[['わかった','go']]);
+function crumb(a){$('crumb').innerHTML='あなたが上司なら'+(a?`<em>${a}</em>`:'')}
+function hud(){KS.forEach(k=>{const e=$('g_'+k),v=G.m[k];e.querySelector('b').textContent=v;e.querySelector('u').style.width=v*10+'%';e.classList.toggle('low',v<5)});[...$('wk').children].forEach((x,i)=>x.classList.toggle('on',i<=G.w))}
+function menu(o){$('dr').classList.toggle('open',o);$('ov').classList.toggle('open',o);$('hb').setAttribute('aria-expanded',o);if(o){$('drc').innerHTML=KS.map(k=>`<div class="ln"><span>${M[k].n}<small style="display:block;color:var(--sub);font-size:13px">${M[k].g}</small></span><span class="bdg ${G&&G.m[k]>=7?'ok':''}">${G?'やる気 '+G.m[k]:'―'}</span></div>`).join('')+`<div class="ln"><span>見た結末</span><span class="bdg ${ENDS.length===3?'ok':''}">${ENDS.length} / 3</span></div>`;$('dx').focus()}}
+const tap=()=>new Promise(r=>TAP=r);
+function boxTap(){if(TYPING){TYPING=false}else if(TAP){const r=TAP;TAP=null;r()}}
+async function line(who,text,ex,run,tag){const tx=$('tx'),me=who==='me';$('who').textContent=me?'あなた':who?M[who].n:'場面';$('box').className='box '+(me?'bme':'bcl');$('tg').textContent='';$('nx').classList.remove('on');tx.textContent='';
+ const sp=$('spr');if(who&&!me){sp.innerHTML=spr(who,ex||'n');sp.classList.remove('dim');sp.classList.add('in')}else sp.classList.add('dim');
+ TYPING=true;for(const c of text){if(run!==RUN)return;if(!TYPING){tx.textContent=text;break}tx.textContent+=c;await wait(24)}
+ TYPING=false;if(run!==RUN)return;if(tag)$('tg').textContent=tag;$('nx').classList.add('on');LOG.push([me?'あなた':who?M[who].n:'場面',text]);await tap()}
+async function apply(dl,run){if(!dl)return;for(const k of KS){if(!(k in dl))continue;const v=dl[k];G.m[k]=Math.max(0,Math.min(10,G.m[k]+v));hud();if(SHOW){const p=$('pop');p.textContent=`${M[k].n}のやる気 ${v>0?'＋'+v:v<0?'－'+(-v):'変わらず'}`;p.className='pop'+(v<=0?' dn':'');void p.offsetWidth;p.classList.add('go2');await wait(900);if(run!==RUN)return}}}
+function home(){RUN++;G=null;$('gz').classList.add('off');$('wk').classList.add('off');crumb('');
+ V.innerHTML=`<h1>あなたが上司なら</h1><p style="font-weight:700;margin-bottom:8px">6週間の物語。</p><div class="goal"><b>このゲームのゴール</b><p>何をすると相手のやる気が上がり、何が効かないのか。その結果がどう積み重なるのかを、体験する。</p></div>
+ <p>あなたは、3人のチームの上司になりました。6週間後に、役員への発表があります。毎週、一つの出来事が起き、あなたは3つの言葉から1つを選びます。前の週の選択は、あとの週に響きます。</p>
+ <h2>メンバー</h2><div class="mem">${KS.map(k=>`<div>${spr(k,'n')}<span><b>${M[k].n}</b><small>${M[k].g}</small></span></div>`).join('')}</div>
+ <p class="note">見た結末：${ENDS.length} / 3</p>
+ <div class="row"><button class="go" id="st">はじめる</button><button class="plain" id="hw">遊び方</button></div>
+ <p class="note" style="margin-top:16px">注　人物と場面は架空です。やる気の動きは、動機づけの理論が予想する方向を、筆者が数字にしたものです。実際の人の反応は、相手や状況によって変わります。</p>`;
+ $('st').onclick=start;$('hw').onclick=how;scrollTo(0,0)}
+function start(){RUN++;const run=RUN;G={w:0,m:{d:5,e:5,f:5},fl:{},ps:[],tx:[]};LOG=[];TAP=null;$('gz').classList.remove('off');$('wk').classList.remove('off');
+ V.innerHTML=`<div class="stage"><svg class="bg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="520" fill="var(--soft)"/><rect x="24" y="56" width="160" height="104" fill="var(--bg)" stroke="var(--line)" stroke-width="4"/><path d="M40 88h96M40 112h128M40 136h72" stroke="var(--line)" stroke-width="4"/><rect x="252" y="48" width="116" height="176" fill="var(--bg)" stroke="var(--line)" stroke-width="4"/><path d="M310 48v176M252 136h116" stroke="var(--line)" stroke-width="4"/><rect y="392" width="400" height="128" fill="var(--line)"/></svg>
+ <div class="spr" id="spr"></div><div class="pop" id="pop"></div><div class="ch" id="ch"></div>
+ <div class="box bcl" id="box" role="button" tabindex="0" aria-label="タップで進む"><b id="who"></b><p id="tx" aria-live="polite"></p><small id="tg"></small><span class="nx" id="nx">▼ タップで進む</span></div>
+ <div class="card" id="card"></div></div>`;
+ $('box').onclick=boxTap;$('box').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();boxTap()}};hud();scrollTo(0,0);week(run)}
+async function week(run){
+ const w=W[G.w],cd=$('card');crumb(w.t.split('　')[0]);hud();$('ch').innerHTML='';
+ cd.innerHTML=`<div><small>あなたが上司なら</small>${w.t.replace('　','<br>')}</div>`;cd.classList.add('on');await wait(1500);if(run!==RUN)return;cd.classList.remove('on');await wait(400);
+ if(w.pf){await apply(w.pf(G),run);if(run!==RUN)return}
+ for(const l of w.pre(G)){await line(l[0],l[1],l[2],run);if(run!==RUN)return}
+ $('nx').classList.remove('on');$('who').textContent='あなた';$('box').className='box bme';$('tx').textContent='何と声をかけますか。';
+ const ord=[0,1,2].sort(()=>Math.random()-.5);$('ch').innerHTML=`<span>あなたの言葉を選ぶ</span>`+ord.map(j=>`<button data-j="${j}">${typeof w.o[j].x==='function'?w.o[j].x(G):w.o[j].x}</button>`).join('');
+ $('ch').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.j,run))}
+async function pick(j,run){
+ const w=W[G.w],o=w.o[j],X=q=>typeof q.x==='function'?q.x(G):q.x;$('ch').innerHTML='';G.ps.push(j);G.tx.push([X(o),X(w.o.find(q=>q.best))]);
+ await line('me',X(o),'',run);if(run!==RUN)return;
+ const dl=o.f(G),rs=typeof o.r==='function'?o.r(G):o.r;
+ $('spr').innerHTML=spr(rs[0][0],rs[0][2]);$('spr').classList.remove('dim');
+ await apply(dl,run);if(run!==RUN)return;
+ for(const l of rs){await line(l[0],l[1],l[2],run);if(run!==RUN)return}
+ await line('',`${w.key}。`,'',run,w.th);if(run!==RUN)return;
+ G.w++;G.w<W.length?week(run):end()}
+const TY={b:['任せて、支える関わり方','相手が自分で決められる部分や、できそうという手ごたえを、作ろうとしていました。'],k:['自分で決めて、引っぱる関わり方','早く進めたい場面では役に立ちます。続くと、相手が自分で決める場面は少なくなりがちです。'],s:['励ましやごほうびで、背中を押す関わり方','気持ちは伝わります。仕事の進め方や、割り振りの納得も合わせて考えると、届きやすくなります。'],x:['いろいろ試す関わり方','週によって、関わり方が変わっていました。どの週でやる気が動いたか、下の振り返りで見てみてください。']};
+function typ(){const n=c=>G.ps.filter((j,i)=>W[i].o[j].c===c).length,b=G.ps.filter((j,i)=>W[i].o[j].best).length;return b>=4?'b':n('k')>n('s')&&n('k')>b?'k':n('s')>n('k')&&n('s')>b?'s':'x'}
+async function copyTx(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function share(lv,ttl,t){const u='https://career-renshucho.github.io/shukatsu-tools/anata-ga-joushi/',x=`「あなたが上司なら」で、6週間チームを任されました。\n結末 ${lv} / 3：${ttl}\n今回は「${TY[t][0]}」でした。\n#あなたが上司なら`,E=encodeURIComponent,full=x+'\n'+u;
+ modal('結果を共有する',`<p id="shtx" style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:16px;font-size:14px;user-select:text;-webkit-user-select:text">${full}</p><div class="shl"><a class="plain" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${E(x+'\n')}&url=${E(u)}">Xに投稿する</a><a class="plain" target="_blank" rel="noopener" href="https://line.me/R/share?text=${E(full)}">LINEで送る</a><button class="plain" id="shc">文をコピーする</button>${navigator.share?'<button class="plain" id="sho">ほかのアプリで共有する</button>':''}</div>`,[['閉じる','go']]);
+ $('shc').onclick=async()=>{$('shc').textContent=await copyTx(full)?'コピーしました':'コピーできませんでした。上の文を長押ししてください'};
+ if($('sho'))$('sho').onclick=async()=>{try{await navigator.share({text:x,url:u})}catch(e){if(e.name!=='AbortError')$('sho').textContent='このブラウザでは使えません。コピーをお使いください'}}}
+function end(){const ty=typ();
+ const v=KS.map(k=>G.m[k]),av=(v[0]+v[1]+v[2])/3,mn=Math.min(...v),lowk=KS[v.indexOf(mn)],lv=av>=8&&mn>=7?3:av>=5&&mn>=3?2:1;crumb('結末');$('wk').classList.add('off');
+ const first=!ENDS.includes(lv);if(first){ENDS.push(lv);try{localStorage.setItem('boss_ends',JSON.stringify(ENDS))}catch(e){}}
+ const T=lv===3?['発表は成功。翌週、三人から次の企画が出てきた','三人は、言われる前に動くようになりました。あなたが増やしたのは、仕事の量ではなく、自分で決められる部分と、できそうだという手ごたえと、納得でした。']:lv===2?['発表は、無事に終わった。でもチームは、どこか静かだ','成果は出ました。ただ、やる気が上がりきらなかった人がいます。下の振り返りで、どの週が分かれ道だったかを見てみてください。']:[`発表は終わった。翌週、${M[lowk].n}から異動の相談があった`,'良かれと思った選択が、積み重なって響きました。一つひとつは小さくても、「任せてもらえない」「見てもらえていない」という感じは、週をまたいで残ります。'];
+ V.innerHTML=`<div class="opts" style="animation-duration:.6s"><p class="note" style="margin:24px 0 0">結末 ${lv} / 3</p><h2 style="margin-top:0">${T[0].replace(/(.さんから)/,'<span style="white-space:nowrap">$1</span>')}</h2><p>${T[1]}</p>
+ <div class="fin">${KS.map(k=>`<div class="${G.m[k]<5?'low':''}">${M[k].n}のやる気<b>${G.m[k]} / 10</b><i><u style="width:${G.m[k]*10}%"></u></i></div>`).join('')}</div>
+ <div class="goal" style="margin:24px 0 8px"><b>今回の関わり方</b><p>${TY[ty][0]}</p><span style="display:block;font-size:14px;margin-top:8px">${TY[ty][1]}</span></div>
+ <button class="go" id="shr">結果を共有する</button><p class="note" style="margin-top:8px">今回選んだ言葉の数で分けたもので、性格や、上司としての力の診断ではありません。</p>
+ <h2>6週間の振り返り</h2><p class="note">押すと、その週の考え方と、効きやすい言葉が開きます。</p>
+ ${W.map((w,i)=>{const o=w.o[G.ps[i]];return `<details class="acc"><summary><span>${w.t}<small><em>${o.best?'理論から見て、効きやすい言葉でした':'ほかに、効きやすい言葉がありました'}</em>　${G.tx[i][0]}</small></span></summary><div><b>この週の考え方</b>${w.key}<b style="margin-top:8px">${w.th}</b>${o.best?'':'<b style="margin-top:8px">理論から見て、効きやすい言葉</b>'+G.tx[i][1]}</div></details>`}).join('')}
+ <div class="row" style="margin-top:24px"><button class="go" id="re">もう一度、別の選択で</button><button class="plain" id="hm">最初の画面へ</button></div>
+ <p class="note" style="margin-top:16px">やる気の点数は、理論が予想する方向を筆者が数字にしたものです。上司としての力を測るものではありません。見た結末：${ENDS.length} / 3</p></div>`;
+ $('shr').onclick=()=>share(lv,T[0],ty);$('re').onclick=start;$('hm').onclick=home;G.w=99;scrollTo(0,0);if(first)setTimeout(()=>toast(`新しい結末を見ました（${ENDS.length} / 3）`),700)}
+$('lg').onclick=()=>modal('会話のログ',LOG.length?`<div class="lg">${LOG.map(l=>`<p><b>${l[0]}</b>${l[1]}</p>`).join('')}</div>`:'<p>まだ会話がありません。</p>',[['閉じる','go']]);
+$('hb').onclick=()=>menu(true);$('dx').onclick=$('ov').onclick=()=>menu(false);$('m_how').onclick=()=>{menu(false);how()};
+$('m_re').onclick=()=>{menu(false);G&&G.w<W.length&&G.ps.length?modal('最初から、やり直しますか','<p>ここまでの6週間は消えます。</p>',[['やり直す','go',home],['続ける','plain']]):home()};
+$('s_th').onclick=()=>{SHOW=!SHOW;$('s_th').setAttribute('aria-checked',SHOW);toast(SHOW?'表示します':'かくします')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);$('md').classList.remove('open')}});$('md').addEventListener('click',e=>e.target===$('md')&&$('md').classList.remove('open'));
+home();
+
+</script>
+</body>
+</html>
